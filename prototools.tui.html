@@ -1,0 +1,1556 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="prototools.utils package" href="prototools.utils.html"><link rel="prev" title="prototools.models package" href="prototools.models.html">
+        <link rel="prefetch" href="_static/logo.png" as="image">
+
+    <link rel="shortcut icon" href="_static/icono.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>prototools.tui package - ProtoTools 0.1.32.9 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">ProtoTools 0.1.32.9 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="_static/logo.png" alt="Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="tutorials/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/building_console_app.html">Building Your First Console App with Prototools</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="modules.html">prototools</a><input aria-label="Toggle navigation of prototools" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="prototools.html">prototools package</a><input aria-label="Toggle navigation of prototools package" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="prototools.colors.html">prototools.colors package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.components.html">prototools.components package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.core.html">prototools.core package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.databases.html">prototools.databases package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.inputs.html">prototools.inputs package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.keyboard.html">prototools.keyboard package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.menu.html">prototools.menu package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.models.html">prototools.models package</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">prototools.tui package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.utils.html">prototools.utils package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.validators.html">prototools.validators package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about/license.html">License</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project Links</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/proto-tools">GitHub</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://pypi.org/project/prototools">PyPI</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="prototools-tui-package">
+<h1>prototools.tui package<a class="headerlink" href="#prototools-tui-package" title="Link to this heading">¶</a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h2>
+</section>
+<section id="module-prototools.tui.canvas">
+<span id="prototools-tui-canvas-module"></span><h2>prototools.tui.canvas module<a class="headerlink" href="#module-prototools.tui.canvas" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.canvas.Canvas">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.canvas.</span></span><span class="sig-name descname"><span class="pre">Canvas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">40</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.canvas.Canvas" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Grid-based terminal drawing surface for figures and drawable objects.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>width</strong> (<em>int</em>) – Number of cell columns. Defaults to <code class="docutils literal notranslate"><span class="pre">40</span></code>.</p></li>
+<li><p><strong>height</strong> (<em>int</em>) – Number of cell rows. Defaults to <code class="docutils literal notranslate"><span class="pre">20</span></code>.</p></li>
+<li><p><strong>bg</strong> (<em>str</em><em> | </em><em>None</em>) – Background cell string. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;</span>&#160; <span class="pre">&quot;</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>Script:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prototools.tui.canvas</span><span class="w"> </span><span class="kn">import</span> <span class="n">Canvas</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prototools.tui.cards</span><span class="w"> </span><span class="kn">import</span> <span class="n">TextCard</span>
+
+<span class="n">canvas</span> <span class="o">=</span> <span class="n">Canvas</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+<span class="n">canvas</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">TextCard</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">"Prototools"</span><span class="p">,</span> <span class="n">rounded</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">canvas</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.canvas.Canvas.clear_canvas">
+<span class="sig-name descname"><span class="pre">clear_canvas</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.canvas.Canvas.clear_canvas" title="Link to this definition">¶</a></dt>
+<dd><p>Fill the canvas grid with the configured background.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.canvas.Canvas.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><span class="pre">Figure</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#prototools.tui.canvas.Drawable" title="prototools.tui.canvas.Drawable"><span class="pre">Drawable</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">char</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'*'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.canvas.Canvas.draw" title="Link to this definition">¶</a></dt>
+<dd><p>Draw a <a class="reference internal" href="#prototools.tui.canvas.Drawable" title="prototools.tui.canvas.Drawable"><code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code></a> object or a geometric <code class="xref py py-class docutils literal notranslate"><span class="pre">Figure</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target</strong> (<a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><em>Figure</em></a><em> | </em><a class="reference internal" href="#prototools.tui.canvas.Drawable" title="prototools.tui.canvas.Drawable"><em>Drawable</em></a>) – Object to render onto the canvas.</p></li>
+<li><p><strong>char</strong> (<em>str</em>) – Cell character used for geometric figures.
+Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;*&quot;</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.canvas.Canvas.draw_figure">
+<span class="sig-name descname"><span class="pre">draw_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">figure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><span class="pre">Figure</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#prototools.tui.canvas.Drawable" title="prototools.tui.canvas.Drawable"><span class="pre">Drawable</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">char</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'*'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.canvas.Canvas.draw_figure" title="Link to this definition">¶</a></dt>
+<dd><p>Alias for <a class="reference internal" href="#prototools.tui.canvas.Canvas.draw" title="prototools.tui.canvas.Canvas.draw"><code class="xref py py-meth docutils literal notranslate"><span class="pre">draw()</span></code></a> for figure rendering compatibility.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>figure</strong> (<a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><em>Figure</em></a><em> | </em><a class="reference internal" href="#prototools.tui.canvas.Drawable" title="prototools.tui.canvas.Drawable"><em>Drawable</em></a>) – Figure or drawable object to render.</p></li>
+<li><p><strong>char</strong> (<em>str</em>) – Cell character used for geometric figures.
+Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;*&quot;</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.canvas.Canvas.set_dimensions">
+<span class="sig-name descname"><span class="pre">set_dimensions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.canvas.Canvas.set_dimensions" title="Link to this definition">¶</a></dt>
+<dd><p>Resize the canvas and reset its background cells.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>width</strong> (<em>int</em>) – New width in columns.</p></li>
+<li><p><strong>height</strong> (<em>int</em>) – New height in rows.</p></li>
+<li><p><strong>space</strong> (<em>int</em><em> | </em><em>None</em>) – When not <code class="docutils literal notranslate"><span class="pre">None</span></code>, uses single-space
+background <code class="docutils literal notranslate"><span class="pre">&quot;</span> <span class="pre">&quot;</span></code> instead of <code class="docutils literal notranslate"><span class="pre">&quot;</span>&#160; <span class="pre">&quot;</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.canvas.Canvas.show">
+<span class="sig-name descname"><span class="pre">show</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.canvas.Canvas.show" title="Link to this definition">¶</a></dt>
+<dd><p>Print the rendered canvas to standard output.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.canvas.Canvas.write_at">
+<span class="sig-name descname"><span class="pre">write_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.canvas.Canvas.write_at" title="Link to this definition">¶</a></dt>
+<dd><p>Write <code class="docutils literal notranslate"><span class="pre">text</span></code> at coordinate <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – Starting column index.</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – Row index.</p></li>
+<li><p><strong>text</strong> (<em>str</em>) – Text to draw.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.canvas.Drawable">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.canvas.</span></span><span class="sig-name descname"><span class="pre">Drawable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.canvas.Drawable" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></p>
+<p>Protocol for objects that render themselves onto a <a class="reference internal" href="#prototools.tui.canvas.Canvas" title="prototools.tui.canvas.Canvas"><code class="xref py py-class docutils literal notranslate"><span class="pre">Canvas</span></code></a>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.canvas.Drawable.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.canvas.Canvas" title="prototools.tui.canvas.Canvas"><span class="pre">Canvas</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.canvas.Drawable.draw" title="Link to this definition">¶</a></dt>
+<dd><p>Render this object onto <code class="docutils literal notranslate"><span class="pre">canvas</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-prototools.tui.cards">
+<span id="prototools-tui-cards-module"></span><h2>prototools.tui.cards module<a class="headerlink" href="#module-prototools.tui.cards" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.cards.Card">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.cards.</span></span><span class="sig-name descname"><span class="pre">Card</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.core.html#prototools.core.progressbar.Colorizer" title="prototools.core.progressbar.Colorizer"><span class="pre">Colorizer</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rounded</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">border</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.components.html#prototools.components.style.Border" title="prototools.components.style.Border"><span class="pre">Border</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style"><span class="pre">Style</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.cards.Card" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><code class="xref py py-class docutils literal notranslate"><span class="pre">Figure</span></code></a></p>
+<p>Bordered rectangular card drawn onto a <code class="xref py py-class docutils literal notranslate"><span class="pre">Canvas</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – Left column coordinate.</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – Top row coordinate.</p></li>
+<li><p><strong>width</strong> (<em>int</em>) – Card width in grid cells. Defaults to <code class="docutils literal notranslate"><span class="pre">6</span></code>.</p></li>
+<li><p><strong>height</strong> (<em>int</em>) – Card height in grid cells. Defaults to <code class="docutils literal notranslate"><span class="pre">3</span></code>.</p></li>
+<li><p><strong>rounded</strong> (<em>bool</em>) – Whether to use <code class="docutils literal notranslate"><span class="pre">&quot;rounded&quot;</span></code> corners when
+<code class="docutils literal notranslate"><span class="pre">border</span></code> is not provided. Defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>border</strong> (<a class="reference internal" href="prototools.components.html#prototools.components.style.Border" title="prototools.components.style.Border"><em>Border</em></a><em> | </em><em>str</em><em> | </em><em>None</em>) – Optional border instance or style name.</p></li>
+<li><p><strong>style</strong> (<a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style"><em>Style</em></a><em> | </em><em>None</em>) – Optional visual style for border rendering.</p></li>
+<li><p><strong>color</strong> (<a class="reference internal" href="prototools.core.html#prototools.core.progressbar.Colorizer" title="prototools.core.progressbar.Colorizer"><em>Colorizer</em></a>) – Optional colorizer override for borders.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.cards.Card.border">
+<span class="sig-name descname"><span class="pre">border</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="prototools.components.html#prototools.components.style.Border" title="prototools.components.style.Border"><span class="pre">Border</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#prototools.tui.cards.Card.border" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.cards.Card.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.canvas.Canvas" title="prototools.tui.canvas.Canvas"><span class="pre">Canvas</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.cards.Card.draw" title="Link to this definition">¶</a></dt>
+<dd><p>Render the card onto <code class="docutils literal notranslate"><span class="pre">canvas</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>canvas</strong> (<a class="reference internal" href="#prototools.tui.canvas.Canvas" title="prototools.tui.canvas.Canvas"><em>Canvas</em></a>) – Target drawing surface.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.cards.Card.height">
+<span class="sig-name descname"><span class="pre">height</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.tui.cards.Card.height" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.cards.Card.resolve_style">
+<span class="sig-name descname"><span class="pre">resolve_style</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style"><span class="pre">Style</span></a></span></span><a class="headerlink" href="#prototools.tui.cards.Card.resolve_style" title="Link to this definition">¶</a></dt>
+<dd><p>Build a resolved <code class="xref py py-class docutils literal notranslate"><span class="pre">Style</span></code> combining <code class="docutils literal notranslate"><span class="pre">style</span></code>, <code class="docutils literal notranslate"><span class="pre">border</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rounded</span></code>, and <code class="docutils literal notranslate"><span class="pre">color</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Resolved style instance for rendering.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style">Style</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.cards.Card.rounded">
+<span class="sig-name descname"><span class="pre">rounded</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#prototools.tui.cards.Card.rounded" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.cards.Card.style">
+<span class="sig-name descname"><span class="pre">style</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style"><span class="pre">Style</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#prototools.tui.cards.Card.style" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.cards.Card.width">
+<span class="sig-name descname"><span class="pre">width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.tui.cards.Card.width" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.cards.ListCard">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.cards.</span></span><span class="sig-name descname"><span class="pre">ListCard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.core.html#prototools.core.progressbar.Colorizer" title="prototools.core.progressbar.Colorizer"><span class="pre">Colorizer</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rounded</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">border</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.components.html#prototools.components.style.Border" title="prototools.components.style.Border"><span class="pre">Border</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style"><span class="pre">Style</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">items</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.cards.ListCard" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.tui.cards.Card" title="prototools.tui.cards.Card"><code class="xref py py-class docutils literal notranslate"><span class="pre">Card</span></code></a></p>
+<p>Bordered card rendering a vertical list of <code class="docutils literal notranslate"><span class="pre">items</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – Left column coordinate.</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – Top row coordinate.</p></li>
+<li><p><strong>items</strong> (<em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Lines rendered inside the card. Defaults to
+an empty tuple.</p></li>
+<li><p><strong>rounded</strong> (<em>bool</em>) – Whether to use rounded corners. Defaults to
+<code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>border</strong> (<a class="reference internal" href="prototools.components.html#prototools.components.style.Border" title="prototools.components.style.Border"><em>Border</em></a><em> | </em><em>str</em><em> | </em><em>None</em>) – Optional border instance or style name.</p></li>
+<li><p><strong>style</strong> (<a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style"><em>Style</em></a><em> | </em><em>None</em>) – Optional visual style for border rendering.</p></li>
+<li><p><strong>color</strong> (<a class="reference internal" href="prototools.core.html#prototools.core.progressbar.Colorizer" title="prototools.core.progressbar.Colorizer"><em>Colorizer</em></a>) – Optional colorizer override for borders.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.cards.ListCard.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.canvas.Canvas" title="prototools.tui.canvas.Canvas"><span class="pre">Canvas</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.cards.ListCard.draw" title="Link to this definition">¶</a></dt>
+<dd><p>Render the list card onto <code class="docutils literal notranslate"><span class="pre">canvas</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>canvas</strong> (<a class="reference internal" href="#prototools.tui.canvas.Canvas" title="prototools.tui.canvas.Canvas"><em>Canvas</em></a>) – Target drawing surface.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.cards.ListCard.items">
+<span class="sig-name descname"><span class="pre">items</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.tui.cards.ListCard.items" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.cards.TextCard">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.cards.</span></span><span class="sig-name descname"><span class="pre">TextCard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.core.html#prototools.core.progressbar.Colorizer" title="prototools.core.progressbar.Colorizer"><span class="pre">Colorizer</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rounded</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">border</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.components.html#prototools.components.style.Border" title="prototools.components.style.Border"><span class="pre">Border</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style"><span class="pre">Style</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.cards.TextCard" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.tui.cards.Card" title="prototools.tui.cards.Card"><code class="xref py py-class docutils literal notranslate"><span class="pre">Card</span></code></a></p>
+<p>Single-line bordered card displaying <code class="docutils literal notranslate"><span class="pre">text</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – Left column coordinate.</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – Top row coordinate.</p></li>
+<li><p><strong>text</strong> (<em>str</em>) – Text shown inside the card. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p></li>
+<li><p><strong>rounded</strong> (<em>bool</em>) – Whether to use rounded corners. Defaults to
+<code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>border</strong> (<a class="reference internal" href="prototools.components.html#prototools.components.style.Border" title="prototools.components.style.Border"><em>Border</em></a><em> | </em><em>str</em><em> | </em><em>None</em>) – Optional border instance or style name.</p></li>
+<li><p><strong>style</strong> (<a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style"><em>Style</em></a><em> | </em><em>None</em>) – Optional visual style for border rendering.</p></li>
+<li><p><strong>color</strong> (<a class="reference internal" href="prototools.core.html#prototools.core.progressbar.Colorizer" title="prototools.core.progressbar.Colorizer"><em>Colorizer</em></a>) – Optional colorizer override for borders.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.cards.TextCard.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.canvas.Canvas" title="prototools.tui.canvas.Canvas"><span class="pre">Canvas</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.cards.TextCard.draw" title="Link to this definition">¶</a></dt>
+<dd><p>Render the text card onto <code class="docutils literal notranslate"><span class="pre">canvas</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>canvas</strong> (<a class="reference internal" href="#prototools.tui.canvas.Canvas" title="prototools.tui.canvas.Canvas"><em>Canvas</em></a>) – Target drawing surface.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.cards.TextCard.text">
+<span class="sig-name descname"><span class="pre">text</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#prototools.tui.cards.TextCard.text" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.cards.UmlCard">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.cards.</span></span><span class="sig-name descname"><span class="pre">UmlCard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.core.html#prototools.core.progressbar.Colorizer" title="prototools.core.progressbar.Colorizer"><span class="pre">Colorizer</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rounded</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">border</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.components.html#prototools.components.style.Border" title="prototools.components.style.Border"><span class="pre">Border</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style"><span class="pre">Style</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attributes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">methods</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.cards.UmlCard" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.tui.cards.Card" title="prototools.tui.cards.Card"><code class="xref py py-class docutils literal notranslate"><span class="pre">Card</span></code></a></p>
+<p>UML class card with class name, attributes, and methods sections.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – Left column coordinate.</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – Top row coordinate.</p></li>
+<li><p><strong>name</strong> (<em>str</em>) – Class name displayed in the header section. Defaults to
+<code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p></li>
+<li><p><strong>attributes</strong> (<em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Attribute entries. Defaults to an empty
+tuple.</p></li>
+<li><p><strong>methods</strong> (<em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Method entries. Defaults to an empty
+tuple.</p></li>
+<li><p><strong>rounded</strong> (<em>bool</em>) – Whether to use rounded corners. Defaults to
+<code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>border</strong> (<a class="reference internal" href="prototools.components.html#prototools.components.style.Border" title="prototools.components.style.Border"><em>Border</em></a><em> | </em><em>str</em><em> | </em><em>None</em>) – Optional border instance or style name.</p></li>
+<li><p><strong>style</strong> (<a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style"><em>Style</em></a><em> | </em><em>None</em>) – Optional visual style for border rendering.</p></li>
+<li><p><strong>color</strong> (<a class="reference internal" href="prototools.core.html#prototools.core.progressbar.Colorizer" title="prototools.core.progressbar.Colorizer"><em>Colorizer</em></a>) – Optional colorizer override for borders.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.cards.UmlCard.attributes">
+<span class="sig-name descname"><span class="pre">attributes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.tui.cards.UmlCard.attributes" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.cards.UmlCard.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.canvas.Canvas" title="prototools.tui.canvas.Canvas"><span class="pre">Canvas</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.cards.UmlCard.draw" title="Link to this definition">¶</a></dt>
+<dd><p>Render the UML card onto <code class="docutils literal notranslate"><span class="pre">canvas</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>canvas</strong> (<a class="reference internal" href="#prototools.tui.canvas.Canvas" title="prototools.tui.canvas.Canvas"><em>Canvas</em></a>) – Target drawing surface.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.cards.UmlCard.methods">
+<span class="sig-name descname"><span class="pre">methods</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.tui.cards.UmlCard.methods" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.cards.UmlCard.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#prototools.tui.cards.UmlCard.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-prototools.tui.models">
+<span id="prototools-tui-models-module"></span><h2>prototools.tui.models module<a class="headerlink" href="#module-prototools.tui.models" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.models.Circle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.models.</span></span><span class="sig-name descname"><span class="pre">Circle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><span class="pre">Colorizer</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.models.Circle" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><code class="xref py py-class docutils literal notranslate"><span class="pre">Figure</span></code></a></p>
+<p>Approximate circle outline figure on a discrete grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – Left coordinate of the bounding box.</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – Top coordinate of the bounding box.</p></li>
+<li><p><strong>r</strong> (<em>int</em>) – Radius in grid cells. Defaults to <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+<li><p><strong>color</strong> (<a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><em>Colorizer</em></a>) – Optional colorizer function.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.models.Circle.get_pos">
+<span class="sig-name descname"><span class="pre">get_pos</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#prototools.tui.models.Circle.get_pos" title="Link to this definition">¶</a></dt>
+<dd><p>Return coordinates near the radius boundary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Occupied grid coordinates.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[tuple[int, int]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.models.Circle.r">
+<span class="sig-name descname"><span class="pre">r</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.tui.models.Circle.r" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.tui.models.Colorizer">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.models.</span></span><span class="sig-name descname"><span class="pre">Colorizer</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#prototools.tui.models.Colorizer" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.models.Figure">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.models.</span></span><span class="sig-name descname"><span class="pre">Figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><span class="pre">Colorizer</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.models.Figure" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Base geometric figure positioned on a 2D terminal grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – Horizontal coordinate.</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – Vertical coordinate.</p></li>
+<li><p><strong>color</strong> (<a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><em>Colorizer</em></a>) – Optional colorizer applied to drawn cells.
+Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.models.Figure.change_color">
+<span class="sig-name descname"><span class="pre">change_color</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><span class="pre">Colorizer</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.models.Figure.change_color" title="Link to this definition">¶</a></dt>
+<dd><p>Update the figure colorizer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>color</strong> (<a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><em>Colorizer</em></a>) – New colorizer function or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.models.Figure.color">
+<span class="sig-name descname"><span class="pre">color</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><span class="pre">Colorizer</span></a></span><a class="headerlink" href="#prototools.tui.models.Figure.color" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.models.Figure.get_pos">
+<span class="sig-name descname"><span class="pre">get_pos</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#prototools.tui.models.Figure.get_pos" title="Link to this definition">¶</a></dt>
+<dd><p>Return all <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> coordinates occupied by the figure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>NotImplementedError</strong> – Subclasses must implement this method.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.models.Figure.move">
+<span class="sig-name descname"><span class="pre">move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.models.Figure.move" title="Link to this definition">¶</a></dt>
+<dd><p>Translate the figure by <code class="docutils literal notranslate"><span class="pre">(dx,</span> <span class="pre">dy)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dx</strong> (<em>int</em>) – Horizontal delta.</p></li>
+<li><p><strong>dy</strong> (<em>int</em>) – Vertical delta.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.models.Figure.x">
+<span class="sig-name descname"><span class="pre">x</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.tui.models.Figure.x" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.models.Figure.y">
+<span class="sig-name descname"><span class="pre">y</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.tui.models.Figure.y" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.models.Rectangle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.models.</span></span><span class="sig-name descname"><span class="pre">Rectangle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><span class="pre">Colorizer</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.models.Rectangle" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><code class="xref py py-class docutils literal notranslate"><span class="pre">Figure</span></code></a></p>
+<p>Rectangular outline figure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – Left coordinate.</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – Top coordinate.</p></li>
+<li><p><strong>width</strong> (<em>int</em>) – Width in grid cells. Defaults to <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+<li><p><strong>height</strong> (<em>int</em>) – Height in grid cells. Defaults to <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+<li><p><strong>color</strong> (<a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><em>Colorizer</em></a>) – Optional colorizer function.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.models.Rectangle.get_pos">
+<span class="sig-name descname"><span class="pre">get_pos</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#prototools.tui.models.Rectangle.get_pos" title="Link to this definition">¶</a></dt>
+<dd><p>Return perimeter coordinates of the rectangle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Occupied grid coordinates.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[tuple[int, int]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.models.Rectangle.height">
+<span class="sig-name descname"><span class="pre">height</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.tui.models.Rectangle.height" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.models.Rectangle.width">
+<span class="sig-name descname"><span class="pre">width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.tui.models.Rectangle.width" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.models.Triangle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.models.</span></span><span class="sig-name descname"><span class="pre">Triangle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><span class="pre">Colorizer</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">side</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.models.Triangle" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><code class="xref py py-class docutils literal notranslate"><span class="pre">Figure</span></code></a></p>
+<p>Triangular outline figure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – Left coordinate.</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – Top coordinate.</p></li>
+<li><p><strong>side</strong> (<em>int</em>) – Side length in grid cells. Defaults to <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+<li><p><strong>color</strong> (<a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><em>Colorizer</em></a>) – Optional colorizer function.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.models.Triangle.get_pos">
+<span class="sig-name descname"><span class="pre">get_pos</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#prototools.tui.models.Triangle.get_pos" title="Link to this definition">¶</a></dt>
+<dd><p>Return outline coordinates of the triangle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Occupied grid coordinates.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[tuple[int, int]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.models.Triangle.side">
+<span class="sig-name descname"><span class="pre">side</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.tui.models.Triangle.side" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="prototools.tui.models.default_colorizer">
+<span class="sig-prename descclassname"><span class="pre">prototools.tui.models.</span></span><span class="sig-name descname"><span class="pre">default_colorizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#prototools.tui.models.default_colorizer" title="Link to this definition">¶</a></dt>
+<dd><p>Return <code class="docutils literal notranslate"><span class="pre">text</span></code> unchanged when no colorizer is configured.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<em>str</em>) – Input string.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Original string unchanged.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="prototools.tui.models.max_item_length">
+<span class="sig-prename descclassname"><span class="pre">prototools.tui.models.</span></span><span class="sig-name descname"><span class="pre">max_item_length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sequence</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prototools.tui.models.max_item_length" title="Link to this definition">¶</a></dt>
+<dd><p>Return the maximum string length among items in <code class="docutils literal notranslate"><span class="pre">sequence</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sequence</strong> (<em>Sequence</em><em>[</em><em>Any</em><em>]</em>) – Items to measure.</p></li>
+<li><p><strong>fallback</strong> (<em>int</em>) – Value returned when <code class="docutils literal notranslate"><span class="pre">sequence</span></code> is empty.
+Defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Maximum string length or <code class="docutils literal notranslate"><span class="pre">fallback</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-prototools.tui.screen">
+<span id="prototools-tui-screen-module"></span><h2>prototools.tui.screen module<a class="headerlink" href="#module-prototools.tui.screen" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.screen.ScreenCanvas">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.screen.</span></span><span class="sig-name descname"><span class="pre">ScreenCanvas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">80</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">40</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.core.html#prototools.core.screen.Screen" title="prototools.core.screen.Screen"><span class="pre">Screen</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.screen.ScreenCanvas" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Interactive terminal screen that animates and moves figures in place.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>width</strong> (<em>int</em>) – Screen width in cells. Defaults to <code class="docutils literal notranslate"><span class="pre">80</span></code>.</p></li>
+<li><p><strong>height</strong> (<em>int</em>) – Screen height in cells. Defaults to <code class="docutils literal notranslate"><span class="pre">40</span></code>.</p></li>
+<li><p><strong>screen</strong> (<a class="reference internal" href="prototools.core.html#prototools.core.screen.Screen" title="prototools.core.screen.Screen"><em>Screen</em></a><em> | </em><em>None</em>) – Optional <code class="xref py py-class docutils literal notranslate"><span class="pre">Screen</span></code> instance used for
+terminal output. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.screen.ScreenCanvas.add_figures">
+<span class="sig-name descname"><span class="pre">add_figures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">figures</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><span class="pre">Figure</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.screen.ScreenCanvas.add_figures" title="Link to this definition">¶</a></dt>
+<dd><p>Replace active figures with a copy of <code class="docutils literal notranslate"><span class="pre">figures</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>figures</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><em>Figure</em></a><em>]</em>) – Figures to render.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.screen.ScreenCanvas.clear_canvas">
+<span class="sig-name descname"><span class="pre">clear_canvas</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.screen.ScreenCanvas.clear_canvas" title="Link to this definition">¶</a></dt>
+<dd><p>Reset the internal grid to spaces.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.screen.ScreenCanvas.keyboard_press">
+<span class="sig-name descname"><span class="pre">keyboard_press</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">figure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><span class="pre">Figure</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_refresh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.screen.ScreenCanvas.keyboard_press" title="Link to this definition">¶</a></dt>
+<dd><p>Apply a keyboard event to <code class="docutils literal notranslate"><span class="pre">figure</span></code> and animate the updated frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>figure</strong> (<a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><em>Figure</em></a>) – Target figure to move.</p></li>
+<li><p><strong>event</strong> (<em>str</em><em> | </em><em>bytes</em>) – Raw key or action event.</p></li>
+<li><p><strong>on_refresh</strong> (<em>Callable</em><em>[</em><em>[</em><em>]</em><em>, </em><em>None</em><em>] </em><em>| </em><em>None</em>) – Optional callback run
+before redrawing.</p></li>
+<li><p><strong>animate</strong> (<em>bool</em>) – Whether to overwrite in place using cursor home.
+Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.screen.ScreenCanvas.move">
+<span class="sig-name descname"><span class="pre">move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">figure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><span class="pre">Figure</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keyboard</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.components.html#prototools.components.style.Border.type" title="prototools.components.style.Border.type"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.base.Keyboard" title="prototools.keyboard.base.Keyboard"><span class="pre">Keyboard</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'prototools.keyboard.base.Keyboard'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable[[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">None]</span> <span class="pre">|</span> <span class="pre">None</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable[[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">None]</span> <span class="pre">|</span> <span class="pre">None</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_refresh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable[[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">None]</span> <span class="pre">|</span> <span class="pre">None</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.screen.ScreenCanvas.move" title="Link to this definition">¶</a></dt>
+<dd><p>Run an interactive movement loop until escape or <code class="docutils literal notranslate"><span class="pre">q</span></code> is pressed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>figure</strong> (<a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><em>Figure</em></a>) – Target figure controlled by the user.</p></li>
+<li><p><strong>keyboard</strong> (<a class="reference internal" href="prototools.components.html#prototools.components.style.Border.type" title="prototools.components.style.Border.type"><em>type</em></a><em>[</em><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.base.Keyboard" title="prototools.keyboard.base.Keyboard"><em>Keyboard</em></a><em>]</em>) – Keyboard class used for input.</p></li>
+<li><p><strong>on_start</strong> (<em>Callable</em><em>[</em><em>[</em><em>]</em><em>, </em><em>None</em><em>] </em><em>| </em><em>None</em>) – Optional setup callback.</p></li>
+<li><p><strong>on_end</strong> (<em>Callable</em><em>[</em><em>[</em><em>]</em><em>, </em><em>None</em><em>] </em><em>| </em><em>None</em>) – Optional cleanup callback.</p></li>
+<li><p><strong>on_refresh</strong> (<em>Callable</em><em>[</em><em>[</em><em>]</em><em>, </em><em>None</em><em>] </em><em>| </em><em>None</em>) – Optional callback run
+on each redraw.</p></li>
+<li><p><strong>animate</strong> (<em>bool</em>) – Whether to animate in place instead of appending
+new frames below. Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.screen.ScreenCanvas.refresh">
+<span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">animate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.screen.ScreenCanvas.refresh" title="Link to this definition">¶</a></dt>
+<dd><p>Redraw all active figures in place on the terminal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>animate</strong> (<em>bool</em>) – Whether to reposition at home and clear each
+line before redrawing. Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.screen.ScreenCanvas.render_frame">
+<span class="sig-name descname"><span class="pre">render_frame</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#prototools.tui.screen.ScreenCanvas.render_frame" title="Link to this definition">¶</a></dt>
+<dd><p>Build the current grid string without writing to output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Rendered grid rows joined by newlines.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-prototools.tui">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-prototools.tui" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.Canvas">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.</span></span><span class="sig-name descname"><span class="pre">Canvas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">40</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.Canvas" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Grid-based terminal drawing surface for figures and drawable objects.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>width</strong> (<em>int</em>) – Number of cell columns. Defaults to <code class="docutils literal notranslate"><span class="pre">40</span></code>.</p></li>
+<li><p><strong>height</strong> (<em>int</em>) – Number of cell rows. Defaults to <code class="docutils literal notranslate"><span class="pre">20</span></code>.</p></li>
+<li><p><strong>bg</strong> (<em>str</em><em> | </em><em>None</em>) – Background cell string. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;</span>&#160; <span class="pre">&quot;</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>Script:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prototools.tui.canvas</span><span class="w"> </span><span class="kn">import</span> <span class="n">Canvas</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prototools.tui.cards</span><span class="w"> </span><span class="kn">import</span> <span class="n">TextCard</span>
+
+<span class="n">canvas</span> <span class="o">=</span> <span class="n">Canvas</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+<span class="n">canvas</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">TextCard</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">"Prototools"</span><span class="p">,</span> <span class="n">rounded</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">canvas</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.Canvas.clear_canvas">
+<span class="sig-name descname"><span class="pre">clear_canvas</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.Canvas.clear_canvas" title="Link to this definition">¶</a></dt>
+<dd><p>Fill the canvas grid with the configured background.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.Canvas.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><span class="pre">Figure</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#prototools.tui.canvas.Drawable" title="prototools.tui.canvas.Drawable"><span class="pre">Drawable</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">char</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'*'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.Canvas.draw" title="Link to this definition">¶</a></dt>
+<dd><p>Draw a <code class="xref py py-class docutils literal notranslate"><span class="pre">Drawable</span></code> object or a geometric <a class="reference internal" href="#prototools.tui.Figure" title="prototools.tui.Figure"><code class="xref py py-class docutils literal notranslate"><span class="pre">Figure</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target</strong> (<a class="reference internal" href="#prototools.tui.Figure" title="prototools.tui.Figure"><em>Figure</em></a><em> | </em><a class="reference internal" href="#prototools.tui.canvas.Drawable" title="prototools.tui.canvas.Drawable"><em>Drawable</em></a>) – Object to render onto the canvas.</p></li>
+<li><p><strong>char</strong> (<em>str</em>) – Cell character used for geometric figures.
+Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;*&quot;</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.Canvas.draw_figure">
+<span class="sig-name descname"><span class="pre">draw_figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">figure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><span class="pre">Figure</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#prototools.tui.canvas.Drawable" title="prototools.tui.canvas.Drawable"><span class="pre">Drawable</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">char</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'*'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.Canvas.draw_figure" title="Link to this definition">¶</a></dt>
+<dd><p>Alias for <a class="reference internal" href="#prototools.tui.Canvas.draw" title="prototools.tui.Canvas.draw"><code class="xref py py-meth docutils literal notranslate"><span class="pre">draw()</span></code></a> for figure rendering compatibility.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>figure</strong> (<a class="reference internal" href="#prototools.tui.Figure" title="prototools.tui.Figure"><em>Figure</em></a><em> | </em><a class="reference internal" href="#prototools.tui.canvas.Drawable" title="prototools.tui.canvas.Drawable"><em>Drawable</em></a>) – Figure or drawable object to render.</p></li>
+<li><p><strong>char</strong> (<em>str</em>) – Cell character used for geometric figures.
+Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;*&quot;</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.Canvas.set_dimensions">
+<span class="sig-name descname"><span class="pre">set_dimensions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.Canvas.set_dimensions" title="Link to this definition">¶</a></dt>
+<dd><p>Resize the canvas and reset its background cells.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>width</strong> (<em>int</em>) – New width in columns.</p></li>
+<li><p><strong>height</strong> (<em>int</em>) – New height in rows.</p></li>
+<li><p><strong>space</strong> (<em>int</em><em> | </em><em>None</em>) – When not <code class="docutils literal notranslate"><span class="pre">None</span></code>, uses single-space
+background <code class="docutils literal notranslate"><span class="pre">&quot;</span> <span class="pre">&quot;</span></code> instead of <code class="docutils literal notranslate"><span class="pre">&quot;</span>&#160; <span class="pre">&quot;</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.Canvas.show">
+<span class="sig-name descname"><span class="pre">show</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.Canvas.show" title="Link to this definition">¶</a></dt>
+<dd><p>Print the rendered canvas to standard output.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.Canvas.write_at">
+<span class="sig-name descname"><span class="pre">write_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.Canvas.write_at" title="Link to this definition">¶</a></dt>
+<dd><p>Write <code class="docutils literal notranslate"><span class="pre">text</span></code> at coordinate <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – Starting column index.</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – Row index.</p></li>
+<li><p><strong>text</strong> (<em>str</em>) – Text to draw.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.Circle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.</span></span><span class="sig-name descname"><span class="pre">Circle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><span class="pre">Colorizer</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.Circle" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><code class="xref py py-class docutils literal notranslate"><span class="pre">Figure</span></code></a></p>
+<p>Approximate circle outline figure on a discrete grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – Left coordinate of the bounding box.</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – Top coordinate of the bounding box.</p></li>
+<li><p><strong>r</strong> (<em>int</em>) – Radius in grid cells. Defaults to <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+<li><p><strong>color</strong> (<a class="reference internal" href="#prototools.tui.Colorizer" title="prototools.tui.Colorizer"><em>Colorizer</em></a>) – Optional colorizer function.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.Circle.get_pos">
+<span class="sig-name descname"><span class="pre">get_pos</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#prototools.tui.Circle.get_pos" title="Link to this definition">¶</a></dt>
+<dd><p>Return coordinates near the radius boundary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Occupied grid coordinates.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[tuple[int, int]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.Circle.r">
+<span class="sig-name descname"><span class="pre">r</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.tui.Circle.r" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.tui.Colorizer">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.</span></span><span class="sig-name descname"><span class="pre">Colorizer</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#prototools.tui.Colorizer" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.Figure">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.</span></span><span class="sig-name descname"><span class="pre">Figure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><span class="pre">Colorizer</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.Figure" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Base geometric figure positioned on a 2D terminal grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – Horizontal coordinate.</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – Vertical coordinate.</p></li>
+<li><p><strong>color</strong> (<a class="reference internal" href="#prototools.tui.Colorizer" title="prototools.tui.Colorizer"><em>Colorizer</em></a>) – Optional colorizer applied to drawn cells.
+Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.Figure.change_color">
+<span class="sig-name descname"><span class="pre">change_color</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><span class="pre">Colorizer</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.Figure.change_color" title="Link to this definition">¶</a></dt>
+<dd><p>Update the figure colorizer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>color</strong> (<a class="reference internal" href="#prototools.tui.Colorizer" title="prototools.tui.Colorizer"><em>Colorizer</em></a>) – New colorizer function or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.Figure.color">
+<span class="sig-name descname"><span class="pre">color</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><span class="pre">Colorizer</span></a></span><a class="headerlink" href="#prototools.tui.Figure.color" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.Figure.get_pos">
+<span class="sig-name descname"><span class="pre">get_pos</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#prototools.tui.Figure.get_pos" title="Link to this definition">¶</a></dt>
+<dd><p>Return all <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> coordinates occupied by the figure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>NotImplementedError</strong> – Subclasses must implement this method.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.Figure.move">
+<span class="sig-name descname"><span class="pre">move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.Figure.move" title="Link to this definition">¶</a></dt>
+<dd><p>Translate the figure by <code class="docutils literal notranslate"><span class="pre">(dx,</span> <span class="pre">dy)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dx</strong> (<em>int</em>) – Horizontal delta.</p></li>
+<li><p><strong>dy</strong> (<em>int</em>) – Vertical delta.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.Figure.x">
+<span class="sig-name descname"><span class="pre">x</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.tui.Figure.x" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.Figure.y">
+<span class="sig-name descname"><span class="pre">y</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.tui.Figure.y" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.Rectangle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.</span></span><span class="sig-name descname"><span class="pre">Rectangle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><span class="pre">Colorizer</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.Rectangle" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><code class="xref py py-class docutils literal notranslate"><span class="pre">Figure</span></code></a></p>
+<p>Rectangular outline figure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – Left coordinate.</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – Top coordinate.</p></li>
+<li><p><strong>width</strong> (<em>int</em>) – Width in grid cells. Defaults to <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+<li><p><strong>height</strong> (<em>int</em>) – Height in grid cells. Defaults to <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+<li><p><strong>color</strong> (<a class="reference internal" href="#prototools.tui.Colorizer" title="prototools.tui.Colorizer"><em>Colorizer</em></a>) – Optional colorizer function.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.Rectangle.get_pos">
+<span class="sig-name descname"><span class="pre">get_pos</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#prototools.tui.Rectangle.get_pos" title="Link to this definition">¶</a></dt>
+<dd><p>Return perimeter coordinates of the rectangle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Occupied grid coordinates.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[tuple[int, int]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.Rectangle.height">
+<span class="sig-name descname"><span class="pre">height</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.tui.Rectangle.height" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.Rectangle.width">
+<span class="sig-name descname"><span class="pre">width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.tui.Rectangle.width" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.ScreenCanvas">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.</span></span><span class="sig-name descname"><span class="pre">ScreenCanvas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">80</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">40</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.core.html#prototools.core.screen.Screen" title="prototools.core.screen.Screen"><span class="pre">Screen</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.ScreenCanvas" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Interactive terminal screen that animates and moves figures in place.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>width</strong> (<em>int</em>) – Screen width in cells. Defaults to <code class="docutils literal notranslate"><span class="pre">80</span></code>.</p></li>
+<li><p><strong>height</strong> (<em>int</em>) – Screen height in cells. Defaults to <code class="docutils literal notranslate"><span class="pre">40</span></code>.</p></li>
+<li><p><strong>screen</strong> (<a class="reference internal" href="prototools.core.html#prototools.core.screen.Screen" title="prototools.core.screen.Screen"><em>Screen</em></a><em> | </em><em>None</em>) – Optional <code class="xref py py-class docutils literal notranslate"><span class="pre">Screen</span></code> instance used for
+terminal output. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.ScreenCanvas.add_figures">
+<span class="sig-name descname"><span class="pre">add_figures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">figures</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><span class="pre">Figure</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.ScreenCanvas.add_figures" title="Link to this definition">¶</a></dt>
+<dd><p>Replace active figures with a copy of <code class="docutils literal notranslate"><span class="pre">figures</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>figures</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="#prototools.tui.Figure" title="prototools.tui.Figure"><em>Figure</em></a><em>]</em>) – Figures to render.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.ScreenCanvas.clear_canvas">
+<span class="sig-name descname"><span class="pre">clear_canvas</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.ScreenCanvas.clear_canvas" title="Link to this definition">¶</a></dt>
+<dd><p>Reset the internal grid to spaces.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.ScreenCanvas.keyboard_press">
+<span class="sig-name descname"><span class="pre">keyboard_press</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">figure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><span class="pre">Figure</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_refresh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.ScreenCanvas.keyboard_press" title="Link to this definition">¶</a></dt>
+<dd><p>Apply a keyboard event to <code class="docutils literal notranslate"><span class="pre">figure</span></code> and animate the updated frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>figure</strong> (<a class="reference internal" href="#prototools.tui.Figure" title="prototools.tui.Figure"><em>Figure</em></a>) – Target figure to move.</p></li>
+<li><p><strong>event</strong> (<em>str</em><em> | </em><em>bytes</em>) – Raw key or action event.</p></li>
+<li><p><strong>on_refresh</strong> (<em>Callable</em><em>[</em><em>[</em><em>]</em><em>, </em><em>None</em><em>] </em><em>| </em><em>None</em>) – Optional callback run
+before redrawing.</p></li>
+<li><p><strong>animate</strong> (<em>bool</em>) – Whether to overwrite in place using cursor home.
+Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.ScreenCanvas.move">
+<span class="sig-name descname"><span class="pre">move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">figure</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><span class="pre">Figure</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keyboard</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.components.html#prototools.components.style.Border.type" title="prototools.components.style.Border.type"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.base.Keyboard" title="prototools.keyboard.base.Keyboard"><span class="pre">Keyboard</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'prototools.keyboard.base.Keyboard'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable[[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">None]</span> <span class="pre">|</span> <span class="pre">None</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable[[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">None]</span> <span class="pre">|</span> <span class="pre">None</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_refresh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable[[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">None]</span> <span class="pre">|</span> <span class="pre">None</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">animate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.ScreenCanvas.move" title="Link to this definition">¶</a></dt>
+<dd><p>Run an interactive movement loop until escape or <code class="docutils literal notranslate"><span class="pre">q</span></code> is pressed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>figure</strong> (<a class="reference internal" href="#prototools.tui.Figure" title="prototools.tui.Figure"><em>Figure</em></a>) – Target figure controlled by the user.</p></li>
+<li><p><strong>keyboard</strong> (<a class="reference internal" href="prototools.components.html#prototools.components.style.Border.type" title="prototools.components.style.Border.type"><em>type</em></a><em>[</em><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.base.Keyboard" title="prototools.keyboard.base.Keyboard"><em>Keyboard</em></a><em>]</em>) – Keyboard class used for input.</p></li>
+<li><p><strong>on_start</strong> (<em>Callable</em><em>[</em><em>[</em><em>]</em><em>, </em><em>None</em><em>] </em><em>| </em><em>None</em>) – Optional setup callback.</p></li>
+<li><p><strong>on_end</strong> (<em>Callable</em><em>[</em><em>[</em><em>]</em><em>, </em><em>None</em><em>] </em><em>| </em><em>None</em>) – Optional cleanup callback.</p></li>
+<li><p><strong>on_refresh</strong> (<em>Callable</em><em>[</em><em>[</em><em>]</em><em>, </em><em>None</em><em>] </em><em>| </em><em>None</em>) – Optional callback run
+on each redraw.</p></li>
+<li><p><strong>animate</strong> (<em>bool</em>) – Whether to animate in place instead of appending
+new frames below. Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.ScreenCanvas.refresh">
+<span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">animate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.tui.ScreenCanvas.refresh" title="Link to this definition">¶</a></dt>
+<dd><p>Redraw all active figures in place on the terminal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>animate</strong> (<em>bool</em>) – Whether to reposition at home and clear each
+line before redrawing. Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.ScreenCanvas.render_frame">
+<span class="sig-name descname"><span class="pre">render_frame</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#prototools.tui.ScreenCanvas.render_frame" title="Link to this definition">¶</a></dt>
+<dd><p>Build the current grid string without writing to output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Rendered grid rows joined by newlines.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.tui.Triangle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.tui.</span></span><span class="sig-name descname"><span class="pre">Triangle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.tui.models.Colorizer" title="prototools.tui.models.Colorizer"><span class="pre">Colorizer</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">side</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.tui.Triangle" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.tui.models.Figure" title="prototools.tui.models.Figure"><code class="xref py py-class docutils literal notranslate"><span class="pre">Figure</span></code></a></p>
+<p>Triangular outline figure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>int</em>) – Left coordinate.</p></li>
+<li><p><strong>y</strong> (<em>int</em>) – Top coordinate.</p></li>
+<li><p><strong>side</strong> (<em>int</em>) – Side length in grid cells. Defaults to <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+<li><p><strong>color</strong> (<a class="reference internal" href="#prototools.tui.Colorizer" title="prototools.tui.Colorizer"><em>Colorizer</em></a>) – Optional colorizer function.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.tui.Triangle.get_pos">
+<span class="sig-name descname"><span class="pre">get_pos</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#prototools.tui.Triangle.get_pos" title="Link to this definition">¶</a></dt>
+<dd><p>Return outline coordinates of the triangle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Occupied grid coordinates.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[tuple[int, int]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.tui.Triangle.side">
+<span class="sig-name descname"><span class="pre">side</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.tui.Triangle.side" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="prototools.tui.default_colorizer">
+<span class="sig-prename descclassname"><span class="pre">prototools.tui.</span></span><span class="sig-name descname"><span class="pre">default_colorizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#prototools.tui.default_colorizer" title="Link to this definition">¶</a></dt>
+<dd><p>Return <code class="docutils literal notranslate"><span class="pre">text</span></code> unchanged when no colorizer is configured.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<em>str</em>) – Input string.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Original string unchanged.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="prototools.tui.max_item_length">
+<span class="sig-prename descclassname"><span class="pre">prototools.tui.</span></span><span class="sig-name descname"><span class="pre">max_item_length</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sequence</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prototools.tui.max_item_length" title="Link to this definition">¶</a></dt>
+<dd><p>Return the maximum string length among items in <code class="docutils literal notranslate"><span class="pre">sequence</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sequence</strong> (<em>Sequence</em><em>[</em><em>Any</em><em>]</em>) – Items to measure.</p></li>
+<li><p><strong>fallback</strong> (<em>int</em>) – Value returned when <code class="docutils literal notranslate"><span class="pre">sequence</span></code> is empty.
+Defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Maximum string length or <code class="docutils literal notranslate"><span class="pre">fallback</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="prototools.utils.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">prototools.utils package</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="prototools.models.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">prototools.models package</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2021 - 2026, leugimkm
+            </div>
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">prototools.tui package</a><ul>
+<li><a class="reference internal" href="#submodules">Submodules</a></li>
+<li><a class="reference internal" href="#module-prototools.tui.canvas">prototools.tui.canvas module</a><ul>
+<li><a class="reference internal" href="#prototools.tui.canvas.Canvas"><code class="docutils literal notranslate"><span class="pre">Canvas</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.canvas.Canvas.clear_canvas"><code class="docutils literal notranslate"><span class="pre">Canvas.clear_canvas()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.canvas.Canvas.draw"><code class="docutils literal notranslate"><span class="pre">Canvas.draw()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.canvas.Canvas.draw_figure"><code class="docutils literal notranslate"><span class="pre">Canvas.draw_figure()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.canvas.Canvas.set_dimensions"><code class="docutils literal notranslate"><span class="pre">Canvas.set_dimensions()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.canvas.Canvas.show"><code class="docutils literal notranslate"><span class="pre">Canvas.show()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.canvas.Canvas.write_at"><code class="docutils literal notranslate"><span class="pre">Canvas.write_at()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.tui.canvas.Drawable"><code class="docutils literal notranslate"><span class="pre">Drawable</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.canvas.Drawable.draw"><code class="docutils literal notranslate"><span class="pre">Drawable.draw()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-prototools.tui.cards">prototools.tui.cards module</a><ul>
+<li><a class="reference internal" href="#prototools.tui.cards.Card"><code class="docutils literal notranslate"><span class="pre">Card</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.cards.Card.border"><code class="docutils literal notranslate"><span class="pre">Card.border</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.cards.Card.draw"><code class="docutils literal notranslate"><span class="pre">Card.draw()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.cards.Card.height"><code class="docutils literal notranslate"><span class="pre">Card.height</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.cards.Card.resolve_style"><code class="docutils literal notranslate"><span class="pre">Card.resolve_style()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.cards.Card.rounded"><code class="docutils literal notranslate"><span class="pre">Card.rounded</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.cards.Card.style"><code class="docutils literal notranslate"><span class="pre">Card.style</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.cards.Card.width"><code class="docutils literal notranslate"><span class="pre">Card.width</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.tui.cards.ListCard"><code class="docutils literal notranslate"><span class="pre">ListCard</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.cards.ListCard.draw"><code class="docutils literal notranslate"><span class="pre">ListCard.draw()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.cards.ListCard.items"><code class="docutils literal notranslate"><span class="pre">ListCard.items</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.tui.cards.TextCard"><code class="docutils literal notranslate"><span class="pre">TextCard</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.cards.TextCard.draw"><code class="docutils literal notranslate"><span class="pre">TextCard.draw()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.cards.TextCard.text"><code class="docutils literal notranslate"><span class="pre">TextCard.text</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.tui.cards.UmlCard"><code class="docutils literal notranslate"><span class="pre">UmlCard</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.cards.UmlCard.attributes"><code class="docutils literal notranslate"><span class="pre">UmlCard.attributes</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.cards.UmlCard.draw"><code class="docutils literal notranslate"><span class="pre">UmlCard.draw()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.cards.UmlCard.methods"><code class="docutils literal notranslate"><span class="pre">UmlCard.methods</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.cards.UmlCard.name"><code class="docutils literal notranslate"><span class="pre">UmlCard.name</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-prototools.tui.models">prototools.tui.models module</a><ul>
+<li><a class="reference internal" href="#prototools.tui.models.Circle"><code class="docutils literal notranslate"><span class="pre">Circle</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.models.Circle.get_pos"><code class="docutils literal notranslate"><span class="pre">Circle.get_pos()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.models.Circle.r"><code class="docutils literal notranslate"><span class="pre">Circle.r</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.tui.models.Colorizer"><code class="docutils literal notranslate"><span class="pre">Colorizer</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.models.Figure"><code class="docutils literal notranslate"><span class="pre">Figure</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.models.Figure.change_color"><code class="docutils literal notranslate"><span class="pre">Figure.change_color()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.models.Figure.color"><code class="docutils literal notranslate"><span class="pre">Figure.color</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.models.Figure.get_pos"><code class="docutils literal notranslate"><span class="pre">Figure.get_pos()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.models.Figure.move"><code class="docutils literal notranslate"><span class="pre">Figure.move()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.models.Figure.x"><code class="docutils literal notranslate"><span class="pre">Figure.x</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.models.Figure.y"><code class="docutils literal notranslate"><span class="pre">Figure.y</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.tui.models.Rectangle"><code class="docutils literal notranslate"><span class="pre">Rectangle</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.models.Rectangle.get_pos"><code class="docutils literal notranslate"><span class="pre">Rectangle.get_pos()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.models.Rectangle.height"><code class="docutils literal notranslate"><span class="pre">Rectangle.height</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.models.Rectangle.width"><code class="docutils literal notranslate"><span class="pre">Rectangle.width</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.tui.models.Triangle"><code class="docutils literal notranslate"><span class="pre">Triangle</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.models.Triangle.get_pos"><code class="docutils literal notranslate"><span class="pre">Triangle.get_pos()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.models.Triangle.side"><code class="docutils literal notranslate"><span class="pre">Triangle.side</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.tui.models.default_colorizer"><code class="docutils literal notranslate"><span class="pre">default_colorizer()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.models.max_item_length"><code class="docutils literal notranslate"><span class="pre">max_item_length()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-prototools.tui.screen">prototools.tui.screen module</a><ul>
+<li><a class="reference internal" href="#prototools.tui.screen.ScreenCanvas"><code class="docutils literal notranslate"><span class="pre">ScreenCanvas</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.screen.ScreenCanvas.add_figures"><code class="docutils literal notranslate"><span class="pre">ScreenCanvas.add_figures()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.screen.ScreenCanvas.clear_canvas"><code class="docutils literal notranslate"><span class="pre">ScreenCanvas.clear_canvas()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.screen.ScreenCanvas.keyboard_press"><code class="docutils literal notranslate"><span class="pre">ScreenCanvas.keyboard_press()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.screen.ScreenCanvas.move"><code class="docutils literal notranslate"><span class="pre">ScreenCanvas.move()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.screen.ScreenCanvas.refresh"><code class="docutils literal notranslate"><span class="pre">ScreenCanvas.refresh()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.screen.ScreenCanvas.render_frame"><code class="docutils literal notranslate"><span class="pre">ScreenCanvas.render_frame()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-prototools.tui">Module contents</a><ul>
+<li><a class="reference internal" href="#prototools.tui.Canvas"><code class="docutils literal notranslate"><span class="pre">Canvas</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.Canvas.clear_canvas"><code class="docutils literal notranslate"><span class="pre">Canvas.clear_canvas()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.Canvas.draw"><code class="docutils literal notranslate"><span class="pre">Canvas.draw()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.Canvas.draw_figure"><code class="docutils literal notranslate"><span class="pre">Canvas.draw_figure()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.Canvas.set_dimensions"><code class="docutils literal notranslate"><span class="pre">Canvas.set_dimensions()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.Canvas.show"><code class="docutils literal notranslate"><span class="pre">Canvas.show()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.Canvas.write_at"><code class="docutils literal notranslate"><span class="pre">Canvas.write_at()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.tui.Circle"><code class="docutils literal notranslate"><span class="pre">Circle</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.Circle.get_pos"><code class="docutils literal notranslate"><span class="pre">Circle.get_pos()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.Circle.r"><code class="docutils literal notranslate"><span class="pre">Circle.r</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.tui.Colorizer"><code class="docutils literal notranslate"><span class="pre">Colorizer</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.Figure"><code class="docutils literal notranslate"><span class="pre">Figure</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.Figure.change_color"><code class="docutils literal notranslate"><span class="pre">Figure.change_color()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.Figure.color"><code class="docutils literal notranslate"><span class="pre">Figure.color</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.Figure.get_pos"><code class="docutils literal notranslate"><span class="pre">Figure.get_pos()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.Figure.move"><code class="docutils literal notranslate"><span class="pre">Figure.move()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.Figure.x"><code class="docutils literal notranslate"><span class="pre">Figure.x</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.Figure.y"><code class="docutils literal notranslate"><span class="pre">Figure.y</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.tui.Rectangle"><code class="docutils literal notranslate"><span class="pre">Rectangle</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.Rectangle.get_pos"><code class="docutils literal notranslate"><span class="pre">Rectangle.get_pos()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.Rectangle.height"><code class="docutils literal notranslate"><span class="pre">Rectangle.height</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.Rectangle.width"><code class="docutils literal notranslate"><span class="pre">Rectangle.width</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.tui.ScreenCanvas"><code class="docutils literal notranslate"><span class="pre">ScreenCanvas</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.ScreenCanvas.add_figures"><code class="docutils literal notranslate"><span class="pre">ScreenCanvas.add_figures()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.ScreenCanvas.clear_canvas"><code class="docutils literal notranslate"><span class="pre">ScreenCanvas.clear_canvas()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.ScreenCanvas.keyboard_press"><code class="docutils literal notranslate"><span class="pre">ScreenCanvas.keyboard_press()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.ScreenCanvas.move"><code class="docutils literal notranslate"><span class="pre">ScreenCanvas.move()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.ScreenCanvas.refresh"><code class="docutils literal notranslate"><span class="pre">ScreenCanvas.refresh()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.ScreenCanvas.render_frame"><code class="docutils literal notranslate"><span class="pre">ScreenCanvas.render_frame()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.tui.Triangle"><code class="docutils literal notranslate"><span class="pre">Triangle</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.tui.Triangle.get_pos"><code class="docutils literal notranslate"><span class="pre">Triangle.get_pos()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.Triangle.side"><code class="docutils literal notranslate"><span class="pre">Triangle.side</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.tui.default_colorizer"><code class="docutils literal notranslate"><span class="pre">default_colorizer()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.tui.max_item_length"><code class="docutils literal notranslate"><span class="pre">max_item_length()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=cab248f5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    </body>
+</html>

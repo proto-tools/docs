@@ -1,0 +1,1680 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="prototools.models package" href="prototools.models.html"><link rel="prev" title="prototools.keyboard package" href="prototools.keyboard.html">
+        <link rel="prefetch" href="_static/logo.png" as="image">
+
+    <link rel="shortcut icon" href="_static/icono.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>prototools.menu package - ProtoTools 0.1.32.9 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">ProtoTools 0.1.32.9 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="_static/logo.png" alt="Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="tutorials/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/building_console_app.html">Building Your First Console App with Prototools</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="modules.html">prototools</a><input aria-label="Toggle navigation of prototools" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="prototools.html">prototools package</a><input aria-label="Toggle navigation of prototools package" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="prototools.colors.html">prototools.colors package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.components.html">prototools.components package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.core.html">prototools.core package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.databases.html">prototools.databases package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.inputs.html">prototools.inputs package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.keyboard.html">prototools.keyboard package</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">prototools.menu package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.models.html">prototools.models package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.tui.html">prototools.tui package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.utils.html">prototools.utils package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.validators.html">prototools.validators package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about/license.html">License</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project Links</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/proto-tools">GitHub</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://pypi.org/project/prototools">PyPI</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="prototools-menu-package">
+<h1>prototools.menu package<a class="headerlink" href="#prototools-menu-package" title="Link to this heading">¶</a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h2>
+</section>
+<section id="module-prototools.menu.composer">
+<span id="prototools-menu-composer-module"></span><h2>prototools.menu.composer module<a class="headerlink" href="#module-prototools.menu.composer" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.menu.composer.Composer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.composer.</span></span><span class="sig-name descname"><span class="pre">Composer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.components.html#prototools.components.layout.Layout" title="prototools.components.layout.Layout"><span class="pre">Layout</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style"><span class="pre">Style</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">density</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'normal'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'compact'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'normal'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.menu.composer.Composer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Compose and render the visual structure of a menu.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layout</strong> (<a class="reference internal" href="prototools.components.html#prototools.components.layout.Layout" title="prototools.components.layout.Layout"><em>Layout</em></a><em> | </em><em>None</em>) – Custom layout configuration. Defaults
+to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>style</strong> (<a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style"><em>Style</em></a><em> | </em><em>None</em>) – Custom style configuration. Defaults to
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>density</strong> (<em>Density</em>) – Menu density spacing mode (<code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;compact&quot;</span></code>). Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.composer.Composer.compose">
+<span class="sig-name descname"><span class="pre">compose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subtitle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prologue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">items</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#prototools.menu.items.Item" title="prototools.menu.items.Item"><span class="pre">Item</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">current_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">marker</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'&gt;'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color_select</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epilogue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">footer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title_align</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'center'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subtitle_align</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'center'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">items_align</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'left'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">footer_align</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'right'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#prototools.menu.composer.Composer.compose" title="Link to this definition">¶</a></dt>
+<dd><p>Compose the complete menu layout and yield its rendered
+representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>title</strong> (<em>str</em><em> | </em><em>None</em>) – Main title of the menu. Defaults to
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>subtitle</strong> (<em>str</em><em> | </em><em>None</em>) – Subtitle of the menu. Defaults to
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>prologue</strong> (<em>str</em><em> | </em><em>None</em>) – Text displayed above the items.
+Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>items</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="#prototools.menu.items.Item" title="prototools.menu.items.Item"><em>Item</em></a><em>]</em>) – Sequence of interactive menu items.
+Defaults to <code class="docutils literal notranslate"><span class="pre">()</span></code>.</p></li>
+<li><p><strong>current_index</strong> (<em>int</em>) – Currently highlighted item index.
+Defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+<li><p><strong>marker</strong> (<em>str</em>) – Selection indicator marker. Defaults to
+<code class="docutils literal notranslate"><span class="pre">&quot;&gt;&quot;</span></code>.</p></li>
+<li><p><strong>color_select</strong> (<em>Callable</em><em>[</em><em>[</em><em>str</em><em>]</em><em>, </em><em>str</em><em>] </em><em>| </em><em>None</em>) – Style mapper for
+selected items. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>epilogue</strong> (<em>str</em><em> | </em><em>None</em>) – Text displayed below the items.
+Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>footer</strong> (<em>str</em><em> | </em><em>None</em>) – Footer note text. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>title_align</strong> (<em>str</em>) – Title alignment. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>.</p></li>
+<li><p><strong>subtitle_align</strong> (<em>str</em>) – Subtitle alignment. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;left&quot;</span></code>.</p></li>
+<li><p><strong>items_align</strong> (<em>str</em>) – Items alignment. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;left&quot;</span></code>.</p></li>
+<li><p><strong>footer_align</strong> (<em>str</em>) – Footer alignment. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;right&quot;</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered visual elements of the menu.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Iterator[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.composer.Composer.layout">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">layout</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="prototools.components.html#prototools.components.layout.Layout" title="prototools.components.layout.Layout"><span class="pre">Layout</span></a></span><a class="headerlink" href="#prototools.menu.composer.Composer.layout" title="Link to this definition">¶</a></dt>
+<dd><p>The base layout configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="prototools.components.html#prototools.components.layout.Layout" title="prototools.components.layout.Layout">Layout</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.composer.Composer.render">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sections</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="prototools.components.html#prototools.components.base.Component" title="prototools.components.base.Component"><span class="pre">Component</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#prototools.menu.composer.Composer.render" title="Link to this definition">¶</a></dt>
+<dd><p>Render an iterable collection of components into a stream of
+strings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sections</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="prototools.components.html#prototools.components.base.Component" title="prototools.components.base.Component"><em>Component</em></a><em>]</em>) – Components to generate output
+from.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Stream of generated lines or blocks.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Iterator[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.composer.Composer.style">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">style</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style"><span class="pre">Style</span></a></span><a class="headerlink" href="#prototools.menu.composer.Composer.style" title="Link to this definition">¶</a></dt>
+<dd><p>The base style configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style">Style</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-prototools.menu.items">
+<span id="prototools-menu-items-module"></span><h2>prototools.menu.items module<a class="headerlink" href="#module-prototools.menu.items" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.menu.items.BackItem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.items.</span></span><span class="sig-name descname"><span class="pre">BackItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Back'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.menu.items.BackItem" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.menu.items.Item" title="prototools.menu.items.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a></p>
+<p>Menu item that requests the current menu to go back.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<em>str</em>) – Text displayed for the item. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;Back&quot;</span></code>.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.items.BackItem.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult"><span class="pre">ItemResult</span></a></span></span><a class="headerlink" href="#prototools.menu.items.BackItem.execute" title="Link to this definition">¶</a></dt>
+<dd><p>Return a back result.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Result with <code class="docutils literal notranslate"><span class="pre">should_back</span></code> set to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult">ItemResult</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.menu.items.ExitItem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.items.</span></span><span class="sig-name descname"><span class="pre">ExitItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Exit'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.menu.items.ExitItem" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.menu.items.Item" title="prototools.menu.items.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a></p>
+<p>Menu item that requests the current menu to exit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<em>str</em>) – Text displayed for the item. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;Exit&quot;</span></code>.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.items.ExitItem.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult"><span class="pre">ItemResult</span></a></span></span><a class="headerlink" href="#prototools.menu.items.ExitItem.execute" title="Link to this definition">¶</a></dt>
+<dd><p>Return an exit result.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Result with <code class="docutils literal notranslate"><span class="pre">should_exit</span></code> set to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult">ItemResult</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.menu.items.FunctionItem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.items.</span></span><span class="sig-name descname"><span class="pre">FunctionItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.menu.items.FunctionItem" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.menu.items.Item" title="prototools.menu.items.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a></p>
+<p>Menu item that executes a callable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> (<em>str</em>) – Text displayed for the item.</p></li>
+<li><p><strong>function</strong> (<em>Callable</em><em>[</em><em>...</em><em>, </em><em>Any</em><em>]</em>) – Callable executed when the item
+is selected.</p></li>
+<li><p><strong>args</strong> (<em>tuple</em><em>[</em><em>Any</em><em>, </em><em>...</em><em>]</em>) – Positional arguments passed to the callable.
+Defaults to <code class="docutils literal notranslate"><span class="pre">()</span></code>.</p></li>
+<li><p><strong>kwargs</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>] </em><em>| </em><em>None</em>) – Keyword arguments passed to the
+callable. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>TypeError</strong> – If <code class="docutils literal notranslate"><span class="pre">function</span></code> is not callable, <code class="docutils literal notranslate"><span class="pre">args</span></code> is not a
+    tuple, or <code class="docutils literal notranslate"><span class="pre">kwargs</span></code> is not a dictionary.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.items.FunctionItem.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult"><span class="pre">ItemResult</span></a></span></span><a class="headerlink" href="#prototools.menu.items.FunctionItem.execute" title="Link to this definition">¶</a></dt>
+<dd><p>Execute the configured function and return its result.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Result containing the function’s return value.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult">ItemResult</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.menu.items.Item">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.items.</span></span><span class="sig-name descname"><span class="pre">Item</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.menu.items.Item" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Base class for a selectable menu item.</p>
+<p>Items contain menu-option behavior only. Rendering, keyboard input,
+terminal state, and menu lifecycle are handled elsewhere.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<em>str</em>) – Text displayed for the item.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>TypeError</strong> – If <code class="docutils literal notranslate"><span class="pre">text</span></code> is not a string.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Subclasses can override <a class="reference internal" href="#prototools.menu.items.Item.execute" title="prototools.menu.items.Item.execute"><code class="xref py py-meth docutils literal notranslate"><span class="pre">execute()</span></code></a> to provide behavior.</p>
+</div>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">item</span> <span class="o">=</span> <span class="n">Item</span><span class="p">(</span><span class="s2">"Accounts"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">item</span><span class="o">.</span><span class="n">text</span>
+<span class="go">'Accounts'</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.items.Item.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult"><span class="pre">ItemResult</span></a></span></span><a class="headerlink" href="#prototools.menu.items.Item.execute" title="Link to this definition">¶</a></dt>
+<dd><p>Execute the item.</p>
+<p>The base item has no action and therefore produces an empty
+result.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Result of the execution.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult">ItemResult</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.menu.items.ItemResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.items.</span></span><span class="sig-name descname"><span class="pre">ItemResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">should_exit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">should_back</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">submenu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><span class="pre">Menu</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.menu.items.ItemResult" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Result produced by a menu item.</p>
+<p>If both <code class="docutils literal notranslate"><span class="pre">should_exit</span></code> and <code class="docutils literal notranslate"><span class="pre">should_back</span></code> are set, <code class="docutils literal notranslate"><span class="pre">should_exit</span></code>
+takes precedence in <a class="reference internal" href="#prototools.menu.runner.Runner" title="prototools.menu.runner.Runner"><code class="xref py py-class docutils literal notranslate"><span class="pre">Runner</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<em>Any</em>) – Value produced by the item’s action.
+Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>should_exit</strong> (<em>bool</em>) – Whether the current menu should stop after
+execution. Defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>should_back</strong> (<em>bool</em>) – Whether the current menu should return to
+its parent. Defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>submenu</strong> (<a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><em>Menu</em></a><em> | </em><em>None</em>) – Submenu instance to open. Defaults to
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.menu.items.ItemResult.should_back">
+<span class="sig-name descname"><span class="pre">should_back</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#prototools.menu.items.ItemResult.should_back" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.menu.items.ItemResult.should_exit">
+<span class="sig-name descname"><span class="pre">should_exit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#prototools.menu.items.ItemResult.should_exit" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.menu.items.ItemResult.submenu">
+<span class="sig-name descname"><span class="pre">submenu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><span class="pre">Menu</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#prototools.menu.items.ItemResult.submenu" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.menu.items.ItemResult.value">
+<span class="sig-name descname"><span class="pre">value</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#prototools.menu.items.ItemResult.value" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.menu.items.SubmenuItem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.items.</span></span><span class="sig-name descname"><span class="pre">SubmenuItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">submenu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><span class="pre">Menu</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><span class="pre">Menu</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.menu.items.SubmenuItem" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.menu.items.Item" title="prototools.menu.items.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a></p>
+<p>Menu item that opens another menu as a submenu.</p>
+<p>The submenu can either be an already-created menu instance or a
+callable that creates/resolves one when the item is executed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> (<em>str</em>) – Text displayed for the item.</p></li>
+<li><p><strong>submenu</strong> (<a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><em>Menu</em></a><em> | </em><em>Callable</em><em>[</em><em>[</em><em>]</em><em>, </em><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><em>Menu</em></a><em>]</em>) – <code class="docutils literal notranslate"><span class="pre">Menu</span></code> instance or
+callable returning a menu.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If <code class="docutils literal notranslate"><span class="pre">submenu</span></code> is neither a valid Menu-like object</p></li>
+<li><p><strong>nor a callable.</strong> – </p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.items.SubmenuItem.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult"><span class="pre">ItemResult</span></a></span></span><a class="headerlink" href="#prototools.menu.items.SubmenuItem.execute" title="Link to this definition">¶</a></dt>
+<dd><p>Return a result requesting the submenu to be opened.</p>
+<p>The submenu is not executed directly here; its lifecycle is handled
+by <a class="reference internal" href="#prototools.menu.runner.Runner" title="prototools.menu.runner.Runner"><code class="xref py py-class docutils literal notranslate"><span class="pre">Runner</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Result containing the resolved submenu.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult">ItemResult</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.items.SubmenuItem.submenu">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">submenu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><span class="pre">Menu</span></a></span><a class="headerlink" href="#prototools.menu.items.SubmenuItem.submenu" title="Link to this definition">¶</a></dt>
+<dd><p>Resolve and return the submenu instance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Resolved submenu instance.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu">Menu</a></p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>TypeError</strong> – If the resolved object does not behave like a menu.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-prototools.menu.menu">
+<span id="prototools-menu-menu-module"></span><h2>prototools.menu.menu module<a class="headerlink" href="#module-prototools.menu.menu" title="Link to this heading">¶</a></h2>
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.menu.menu.ColorSpec">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.menu.</span></span><span class="sig-name descname"><span class="pre">ColorSpec</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.menu.menu.ColorSpec" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.menu.menu.InsetsSpec">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.menu.</span></span><span class="sig-name descname"><span class="pre">InsetsSpec</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.menu.menu.InsetsSpec" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.menu.menu.ItemSpec">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.menu.</span></span><span class="sig-name descname"><span class="pre">ItemSpec</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#prototools.menu.items.Item" title="prototools.menu.items.Item"><span class="pre">Item</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.menu.menu.ItemSpec" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.menu.</span></span><span class="sig-name descname"><span class="pre">Menu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Menu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subtitle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prologue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epilogue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">footer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.menu.InsetsSpec" title="prototools.menu.menu.InsetsSpec"><span class="pre">InsetsSpec</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.menu.InsetsSpec" title="prototools.menu.menu.InsetsSpec"><span class="pre">InsetsSpec</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">border</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.menu.ColorSpec" title="prototools.menu.menu.ColorSpec"><span class="pre">ColorSpec</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">composer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.composer.Composer" title="prototools.menu.composer.Composer"><span class="pre">Composer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">items</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#prototools.menu.menu.ItemSpec" title="prototools.menu.menu.ItemSpec"><span class="pre">ItemSpec</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color_select</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.menu.menu.Menu" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Interactive menu state and orchestration.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Menu</span></code> owns the menu state and controls option navigation,
+while rendering is delegated to
+<a class="reference internal" href="#prototools.menu.composer.Composer" title="prototools.menu.composer.Composer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Composer</span></code></a> and execution flow is
+handled by <a class="reference internal" href="#prototools.menu.runner.Runner" title="prototools.menu.runner.Runner"><code class="xref py py-class docutils literal notranslate"><span class="pre">Runner</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>title</strong> (<em>str</em>) – Menu title. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;Menu&quot;</span></code>.</p></li>
+<li><p><strong>subtitle</strong> (<em>str</em><em> | </em><em>None</em>) – Optional menu subtitle. Defaults to
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>prologue</strong> (<em>str</em><em> | </em><em>None</em>) – Optional text displayed before the items.
+Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>epilogue</strong> (<em>str</em><em> | </em><em>None</em>) – Optional text displayed after the items.
+Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>footer</strong> (<em>str</em><em> | </em><em>None</em>) – Optional footer text. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>margin</strong> (<a class="reference internal" href="#prototools.menu.menu.InsetsSpec" title="prototools.menu.menu.InsetsSpec"><em>InsetsSpec</em></a><em> | </em><em>None</em>) – Outer margin for the menu composer.
+Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>padding</strong> (<a class="reference internal" href="#prototools.menu.menu.InsetsSpec" title="prototools.menu.menu.InsetsSpec"><em>InsetsSpec</em></a><em> | </em><em>None</em>) – Inner padding for the menu composer.
+Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>border</strong> (<em>str</em><em> | </em><em>None</em>) – Border style type. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>color</strong> (<a class="reference internal" href="#prototools.menu.menu.ColorSpec" title="prototools.menu.menu.ColorSpec"><em>ColorSpec</em></a><em> | </em><em>None</em>) – Color styling for the composer. Defaults to
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>border</strong> – Border style type. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>composer</strong> (<a class="reference internal" href="#prototools.menu.composer.Composer" title="prototools.menu.composer.Composer"><em>Composer</em></a><em> | </em><em>None</em>) – Composer used to create the visual
+representation. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>items</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="#prototools.menu.menu.ItemSpec" title="prototools.menu.menu.ItemSpec"><em>ItemSpec</em></a><em>] </em><em>| </em><em>None</em>) – Initial menu items. Defaults to
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>color_select</strong> (<em>str</em><em> | </em><em>None</em>) – Foreground color name for selected
+items. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">menu</span> <span class="o">=</span> <span class="n">Menu</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Accounts"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">menu</span><span class="o">.</span><span class="n">add_item</span><span class="p">(</span><span class="n">Item</span><span class="p">(</span><span class="s2">"Personal"</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">menu</span><span class="o">.</span><span class="n">add_item</span><span class="p">(</span><span class="n">Item</span><span class="p">(</span><span class="s2">"Business"</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">menu</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.add_item">
+<span class="sig-name descname"><span class="pre">add_item</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.menu.ItemSpec" title="prototools.menu.menu.ItemSpec"><span class="pre">ItemSpec</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.menu.menu.Menu.add_item" title="Link to this definition">¶</a></dt>
+<dd><p>Add an item to the menu.</p>
+<p>Strings and function shorthands are automatically converted
+into their corresponding <code class="docutils literal notranslate"><span class="pre">Item</span></code> instances.</p>
+<p>Supported forms:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Item</span></code>: Added unchanged.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">str</span></code>: Converted to <code class="docutils literal notranslate"><span class="pre">Item</span></code>.</p></li>
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">(text,</span> <span class="pre">function)</span></code> or <code class="docutils literal notranslate"><span class="pre">[text,</span> <span class="pre">function]</span></code>: Converted to</dt><dd><p><code class="docutils literal notranslate"><span class="pre">FunctionItem</span></code>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">(text,</span> <span class="pre">function,</span> <span class="pre">args)</span></code> or <code class="docutils literal notranslate"><span class="pre">[text,</span> <span class="pre">function,</span> <span class="pre">args]</span></code>:</dt><dd><p>Converted to <code class="docutils literal notranslate"><span class="pre">FunctionItem</span></code> with positional arguments.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">(text,</span> <span class="pre">function,</span> <span class="pre">args,</span> <span class="pre">kwargs)</span></code> or equivalent list:</dt><dd><p>Converted to <code class="docutils literal notranslate"><span class="pre">FunctionItem</span></code> with positional and keyword arguments.</p>
+</dd>
+</dl>
+</li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<em>MenuItem</em>) – Item or shorthand representation to add.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.add_items">
+<span class="sig-name descname"><span class="pre">add_items</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#prototools.menu.menu.ItemSpec" title="prototools.menu.menu.ItemSpec"><span class="pre">ItemSpec</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.menu.menu.Menu.add_items" title="Link to this definition">¶</a></dt>
+<dd><p>Add multiple items to the menu.</p>
+<p>Each item is normalized using <a class="reference internal" href="#prototools.menu.menu.Menu.add_item" title="prototools.menu.menu.Menu.add_item"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_item()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>items</strong> (<em>Iterable</em><em>[</em><em>MenuItem</em><em>]</em>) – A collection of items or
+shorthand items to add.</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">add_items</span><span class="p">([</span><span class="s2">"Accounts"</span><span class="p">,</span> <span class="s2">"Settings"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">add_items</span><span class="p">([(</span><span class="s2">"Accounts"</span><span class="p">,</span> <span class="n">show_accounts</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Settings"</span><span class="p">,</span> <span class="n">settings</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">add_items</span><span class="p">(((</span><span class="s2">"Accounts"</span><span class="p">,</span> <span class="n">show_accounts</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Settings"</span><span class="p">,</span> <span class="n">settings</span><span class="p">)))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.add_submenu">
+<span class="sig-name descname"><span class="pre">add_submenu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">submenu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><span class="pre">Menu</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><span class="pre">Menu</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#prototools.menu.items.SubmenuItem" title="prototools.menu.items.SubmenuItem"><span class="pre">SubmenuItem</span></a></span></span><a class="headerlink" href="#prototools.menu.menu.Menu.add_submenu" title="Link to this definition">¶</a></dt>
+<dd><p>Add a submenu item.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> (<em>str</em>) – Text displayed for the submenu.</p></li>
+<li><p><strong>submenu</strong> (<a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><em>Menu</em></a><em> | </em><em>Callable</em><em>[</em><em>[</em><em>]</em><em>, </em><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><em>Menu</em></a><em>]</em>) – Menu instance or callable
+returning a menu.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The created submenu item.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#prototools.menu.items.SubmenuItem" title="prototools.menu.items.SubmenuItem">SubmenuItem</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.current_index">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">current_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.menu.menu.Menu.current_index" title="Link to this definition">¶</a></dt>
+<dd><p>Index of the currently highlighted item.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.current_item">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">current_item</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#prototools.menu.items.Item" title="prototools.menu.items.Item"><span class="pre">Item</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#prototools.menu.menu.Menu.current_item" title="Link to this definition">¶</a></dt>
+<dd><p>Return the currently highlighted item.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.menu.menu.Menu.draw" title="Link to this definition">¶</a></dt>
+<dd><p>Render the menu to <code class="docutils literal notranslate"><span class="pre">stdout</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.has_parent">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">has_parent</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#prototools.menu.menu.Menu.has_parent" title="Link to this definition">¶</a></dt>
+<dd><p>Whether this menu has a parent menu.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.is_empty">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_empty</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#prototools.menu.menu.Menu.is_empty" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the menu has no items.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.is_running">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_running</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#prototools.menu.menu.Menu.is_running" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the menu interaction loop is running.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.items">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">items</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#prototools.menu.items.Item" title="prototools.menu.items.Item"><span class="pre">Item</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.menu.menu.Menu.items" title="Link to this definition">¶</a></dt>
+<dd><p>Items currently belonging to the menu.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.move">
+<span class="sig-name descname"><span class="pre">move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.navigation.NavigationAction" title="prototools.keyboard.navigation.NavigationAction"><span class="pre">NavigationAction</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prototools.menu.menu.Menu.move" title="Link to this definition">¶</a></dt>
+<dd><p>Move the current selection.</p>
+<p>Selection wraps around at the beginning and end of the list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>action</strong> (<a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.navigation.NavigationAction" title="prototools.keyboard.navigation.NavigationAction"><em>NavigationAction</em></a>) – Navigation action.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The new current index.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.next">
+<span class="sig-name descname"><span class="pre">next</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prototools.menu.menu.Menu.next" title="Link to this definition">¶</a></dt>
+<dd><p>Move to the next item.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The new current index.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.parent">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parent</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><span class="pre">Menu</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#prototools.menu.menu.Menu.parent" title="Link to this definition">¶</a></dt>
+<dd><p>Parent menu, if this menu is a submenu.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.previous">
+<span class="sig-name descname"><span class="pre">previous</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prototools.menu.menu.Menu.previous" title="Link to this definition">¶</a></dt>
+<dd><p>Move to the previous item.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The new current index.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#prototools.menu.menu.Menu.render" title="Link to this definition">¶</a></dt>
+<dd><p>Render the menu as string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The fully composed menu string representation.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.menu.menu.Menu.reset" title="Link to this definition">¶</a></dt>
+<dd><p>Reset menu interaction state.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.returned_value">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">returned_value</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#prototools.menu.menu.Menu.returned_value" title="Link to this definition">¶</a></dt>
+<dd><p>Value returned by the most recently executed item.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#prototools.menu.menu.Menu.run" title="Link to this definition">¶</a></dt>
+<dd><p>Run the menu interactively.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The final returned value from the runner session.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Any</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.select">
+<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult"><span class="pre">ItemResult</span></a></span></span><a class="headerlink" href="#prototools.menu.menu.Menu.select" title="Link to this definition">¶</a></dt>
+<dd><p>Select and execute an item.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">index</span></code> is omitted, execute the currently highlighted item.
+Otherwise, move the current position to <code class="docutils literal notranslate"><span class="pre">index</span></code> and execute it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em><em> | </em><em>None</em>) – Zero-based item index. Defaults to
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result produced by the selected item.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult">ItemResult</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>IndexError</strong> – If <code class="docutils literal notranslate"><span class="pre">index</span></code> is outside the item list.</p></li>
+<li><p><strong>RuntimeError</strong> – If the menu has no items or the selection is invalid.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.selected_index">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">selected_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#prototools.menu.menu.Menu.selected_index" title="Link to this definition">¶</a></dt>
+<dd><p>Index of the most recently selected item.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.selected_item">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">selected_item</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#prototools.menu.items.Item" title="prototools.menu.items.Item"><span class="pre">Item</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#prototools.menu.menu.Menu.selected_item" title="Link to this definition">¶</a></dt>
+<dd><p>Return the most recently selected item.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.set_parent">
+<span class="sig-name descname"><span class="pre">set_parent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><span class="pre">Menu</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.menu.menu.Menu.set_parent" title="Link to this definition">¶</a></dt>
+<dd><p>Set the parent menu.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><em>Menu</em></a><em> | </em><em>None</em>) – The parent menu instance.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.menu.menu.Menu.start" title="Link to this definition">¶</a></dt>
+<dd><p>Mark the menu as running.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.menu.Menu.stop">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.menu.menu.Menu.stop" title="Link to this definition">¶</a></dt>
+<dd><p>Stop the menu.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-prototools.menu.prompt">
+<span id="prototools-menu-prompt-module"></span><h2>prototools.menu.prompt module<a class="headerlink" href="#module-prototools.menu.prompt" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.menu.prompt.Prompt">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.prompt.</span></span><span class="sig-name descname"><span class="pre">Prompt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.components.html#prototools.components.layout.Layout" title="prototools.components.layout.Layout"><span class="pre">Layout</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style"><span class="pre">Style</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prompt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'&gt;</span> <span class="pre">'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.menu.prompt.Prompt" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="prototools.components.html#prototools.components.base.Component" title="prototools.components.base.Component"><code class="xref py py-class docutils literal notranslate"><span class="pre">Component</span></code></a></p>
+<p>Menu prompt for user input.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>layout</strong> (<a class="reference internal" href="prototools.components.html#prototools.components.layout.Layout" title="prototools.components.layout.Layout"><em>Layout</em></a><em> | </em><em>None</em>) – Layout of the component. Defaults to
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>style</strong> (<a class="reference internal" href="prototools.components.html#prototools.components.style.Style" title="prototools.components.style.Style"><em>Style</em></a><em> | </em><em>None</em>) – Style of the component. Defaults to
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>prompt</strong> (<em>str</em>) – Prompt string. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;&gt;</span> <span class="pre">&quot;</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The prompt (<a href="#id1"><span class="problematic" id="id2">``</span></a>&gt; <a href="#id3"><span class="problematic" id="id4">``</span></a>) is typically generated in a separate input
+flow line.</p>
+</div>
+<p class="rubric">Example</p>
+<p>Script:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prototools.components.prompt</span><span class="w"> </span><span class="kn">import</span> <span class="n">Prompt</span>
+
+<span class="n">prompt</span> <span class="o">=</span> <span class="n">Prompt</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prompt</span><span class="o">.</span><span class="n">to_str</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.prompt.Prompt.generate">
+<span class="sig-name descname"><span class="pre">generate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Generator</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#prototools.menu.prompt.Prompt.generate" title="Link to this definition">¶</a></dt>
+<dd><p>Generate the component output line by line.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Yields<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> – A line of rendered component output.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-prototools.menu.runner">
+<span id="prototools-menu-runner-module"></span><h2>prototools.menu.runner module<a class="headerlink" href="#module-prototools.menu.runner" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.menu.runner.Runner">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.runner.</span></span><span class="sig-name descname"><span class="pre">Runner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">menu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><span class="pre">Menu</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">read_action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.base.KeyAction" title="prototools.keyboard.base.KeyAction"><span class="pre">KeyAction</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_fn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.menu.runner.Runner" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Manage interactive execution of a <code class="docutils literal notranslate"><span class="pre">Menu</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Runner</span></code> owns the terminal interaction loop. It translates
+keyboard actions into menu operations and controls the pause between
+item execution and the next menu render.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>menu</strong> (<a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><em>Menu</em></a>) – The menu instance to run interactively.</p></li>
+<li><p><strong>read_action</strong> (<em>Callable</em><em>[</em><em>[</em><em>]</em><em>, </em><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.base.KeyAction" title="prototools.keyboard.base.KeyAction"><em>KeyAction</em></a><em>] </em><em>| </em><em>None</em>) – Custom action reader
+for testing or custom input sources. Defaults to
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">Keyboard.read_action()</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.runner.Runner.current_menu">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">current_menu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><span class="pre">Menu</span></a></span><a class="headerlink" href="#prototools.menu.runner.Runner.current_menu" title="Link to this definition">¶</a></dt>
+<dd><p>Return the currently active menu.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.runner.Runner.is_root">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_root</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#prototools.menu.runner.Runner.is_root" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the current menu is the root menu.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.runner.Runner.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#prototools.menu.runner.Runner.run" title="Link to this definition">¶</a></dt>
+<dd><p>Run the menu interactively.</p>
+<p>Keyboard input is translated to logical actions by
+<a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.base.Keyboard" title="prototools.keyboard.base.Keyboard"><code class="xref py py-class docutils literal notranslate"><span class="pre">Keyboard</span></code></a>.</p>
+<p>Keyboard navigation uses:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">UP</span></code> / <code class="docutils literal notranslate"><span class="pre">DOWN</span></code> to move.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ENTER</span></code> to select.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ESC</span></code> to go back or stop the menu.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The value returned by the most recently executed item,
+or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Any</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-prototools.menu">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-prototools.menu" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.menu.ExitItem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.</span></span><span class="sig-name descname"><span class="pre">ExitItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Exit'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.menu.ExitItem" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.menu.items.Item" title="prototools.menu.items.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a></p>
+<p>Menu item that requests the current menu to exit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<em>str</em>) – Text displayed for the item. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;Exit&quot;</span></code>.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.ExitItem.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult"><span class="pre">ItemResult</span></a></span></span><a class="headerlink" href="#prototools.menu.ExitItem.execute" title="Link to this definition">¶</a></dt>
+<dd><p>Return an exit result.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Result with <code class="docutils literal notranslate"><span class="pre">should_exit</span></code> set to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult">ItemResult</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.menu.FunctionItem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.</span></span><span class="sig-name descname"><span class="pre">FunctionItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.menu.FunctionItem" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#prototools.menu.items.Item" title="prototools.menu.items.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a></p>
+<p>Menu item that executes a callable.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> (<em>str</em>) – Text displayed for the item.</p></li>
+<li><p><strong>function</strong> (<em>Callable</em><em>[</em><em>...</em><em>, </em><em>Any</em><em>]</em>) – Callable executed when the item
+is selected.</p></li>
+<li><p><strong>args</strong> (<em>tuple</em><em>[</em><em>Any</em><em>, </em><em>...</em><em>]</em>) – Positional arguments passed to the callable.
+Defaults to <code class="docutils literal notranslate"><span class="pre">()</span></code>.</p></li>
+<li><p><strong>kwargs</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>] </em><em>| </em><em>None</em>) – Keyword arguments passed to the
+callable. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>TypeError</strong> – If <code class="docutils literal notranslate"><span class="pre">function</span></code> is not callable, <code class="docutils literal notranslate"><span class="pre">args</span></code> is not a
+    tuple, or <code class="docutils literal notranslate"><span class="pre">kwargs</span></code> is not a dictionary.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.FunctionItem.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult"><span class="pre">ItemResult</span></a></span></span><a class="headerlink" href="#prototools.menu.FunctionItem.execute" title="Link to this definition">¶</a></dt>
+<dd><p>Execute the configured function and return its result.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Result containing the function’s return value.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult">ItemResult</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.menu.Item">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.</span></span><span class="sig-name descname"><span class="pre">Item</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.menu.Item" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Base class for a selectable menu item.</p>
+<p>Items contain menu-option behavior only. Rendering, keyboard input,
+terminal state, and menu lifecycle are handled elsewhere.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<em>str</em>) – Text displayed for the item.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>TypeError</strong> – If <code class="docutils literal notranslate"><span class="pre">text</span></code> is not a string.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Subclasses can override <a class="reference internal" href="#prototools.menu.Item.execute" title="prototools.menu.Item.execute"><code class="xref py py-meth docutils literal notranslate"><span class="pre">execute()</span></code></a> to provide behavior.</p>
+</div>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">item</span> <span class="o">=</span> <span class="n">Item</span><span class="p">(</span><span class="s2">"Accounts"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">item</span><span class="o">.</span><span class="n">text</span>
+<span class="go">'Accounts'</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.Item.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult"><span class="pre">ItemResult</span></a></span></span><a class="headerlink" href="#prototools.menu.Item.execute" title="Link to this definition">¶</a></dt>
+<dd><p>Execute the item.</p>
+<p>The base item has no action and therefore produces an empty
+result.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Result of the execution.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult">ItemResult</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.menu.Menu">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.menu.</span></span><span class="sig-name descname"><span class="pre">Menu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Menu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subtitle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prologue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epilogue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">footer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.menu.InsetsSpec" title="prototools.menu.menu.InsetsSpec"><span class="pre">InsetsSpec</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.menu.InsetsSpec" title="prototools.menu.menu.InsetsSpec"><span class="pre">InsetsSpec</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">border</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.menu.ColorSpec" title="prototools.menu.menu.ColorSpec"><span class="pre">ColorSpec</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">composer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.composer.Composer" title="prototools.menu.composer.Composer"><span class="pre">Composer</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">items</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#prototools.menu.menu.ItemSpec" title="prototools.menu.menu.ItemSpec"><span class="pre">ItemSpec</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color_select</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.menu.Menu" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Interactive menu state and orchestration.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Menu</span></code> owns the menu state and controls option navigation,
+while rendering is delegated to
+<a class="reference internal" href="#prototools.menu.composer.Composer" title="prototools.menu.composer.Composer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Composer</span></code></a> and execution flow is
+handled by <a class="reference internal" href="#prototools.menu.runner.Runner" title="prototools.menu.runner.Runner"><code class="xref py py-class docutils literal notranslate"><span class="pre">Runner</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>title</strong> (<em>str</em>) – Menu title. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;Menu&quot;</span></code>.</p></li>
+<li><p><strong>subtitle</strong> (<em>str</em><em> | </em><em>None</em>) – Optional menu subtitle. Defaults to
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>prologue</strong> (<em>str</em><em> | </em><em>None</em>) – Optional text displayed before the items.
+Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>epilogue</strong> (<em>str</em><em> | </em><em>None</em>) – Optional text displayed after the items.
+Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>footer</strong> (<em>str</em><em> | </em><em>None</em>) – Optional footer text. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>margin</strong> (<a class="reference internal" href="#prototools.menu.menu.InsetsSpec" title="prototools.menu.menu.InsetsSpec"><em>InsetsSpec</em></a><em> | </em><em>None</em>) – Outer margin for the menu composer.
+Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>padding</strong> (<a class="reference internal" href="#prototools.menu.menu.InsetsSpec" title="prototools.menu.menu.InsetsSpec"><em>InsetsSpec</em></a><em> | </em><em>None</em>) – Inner padding for the menu composer.
+Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>border</strong> (<em>str</em><em> | </em><em>None</em>) – Border style type. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>color</strong> (<a class="reference internal" href="prototools.utils.html#prototools.utils.text.ColorSpec" title="prototools.utils.text.ColorSpec"><em>ColorSpec</em></a><em> | </em><em>None</em>) – Color styling for the composer. Defaults to
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>border</strong> – Border style type. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>composer</strong> (<a class="reference internal" href="#prototools.menu.composer.Composer" title="prototools.menu.composer.Composer"><em>Composer</em></a><em> | </em><em>None</em>) – Composer used to create the visual
+representation. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>items</strong> (<em>Iterable</em><em>[</em><a class="reference internal" href="#prototools.menu.menu.ItemSpec" title="prototools.menu.menu.ItemSpec"><em>ItemSpec</em></a><em>] </em><em>| </em><em>None</em>) – Initial menu items. Defaults to
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>color_select</strong> (<em>str</em><em> | </em><em>None</em>) – Foreground color name for selected
+items. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">menu</span> <span class="o">=</span> <span class="n">Menu</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Accounts"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">menu</span><span class="o">.</span><span class="n">add_item</span><span class="p">(</span><span class="n">Item</span><span class="p">(</span><span class="s2">"Personal"</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">menu</span><span class="o">.</span><span class="n">add_item</span><span class="p">(</span><span class="n">Item</span><span class="p">(</span><span class="s2">"Business"</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">menu</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.Menu.add_item">
+<span class="sig-name descname"><span class="pre">add_item</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.menu.ItemSpec" title="prototools.menu.menu.ItemSpec"><span class="pre">ItemSpec</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.menu.Menu.add_item" title="Link to this definition">¶</a></dt>
+<dd><p>Add an item to the menu.</p>
+<p>Strings and function shorthands are automatically converted
+into their corresponding <code class="docutils literal notranslate"><span class="pre">Item</span></code> instances.</p>
+<p>Supported forms:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Item</span></code>: Added unchanged.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">str</span></code>: Converted to <code class="docutils literal notranslate"><span class="pre">Item</span></code>.</p></li>
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">(text,</span> <span class="pre">function)</span></code> or <code class="docutils literal notranslate"><span class="pre">[text,</span> <span class="pre">function]</span></code>: Converted to</dt><dd><p><code class="docutils literal notranslate"><span class="pre">FunctionItem</span></code>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">(text,</span> <span class="pre">function,</span> <span class="pre">args)</span></code> or <code class="docutils literal notranslate"><span class="pre">[text,</span> <span class="pre">function,</span> <span class="pre">args]</span></code>:</dt><dd><p>Converted to <code class="docutils literal notranslate"><span class="pre">FunctionItem</span></code> with positional arguments.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">(text,</span> <span class="pre">function,</span> <span class="pre">args,</span> <span class="pre">kwargs)</span></code> or equivalent list:</dt><dd><p>Converted to <code class="docutils literal notranslate"><span class="pre">FunctionItem</span></code> with positional and keyword arguments.</p>
+</dd>
+</dl>
+</li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<em>MenuItem</em>) – Item or shorthand representation to add.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.Menu.add_items">
+<span class="sig-name descname"><span class="pre">add_items</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#prototools.menu.menu.ItemSpec" title="prototools.menu.menu.ItemSpec"><span class="pre">ItemSpec</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.menu.Menu.add_items" title="Link to this definition">¶</a></dt>
+<dd><p>Add multiple items to the menu.</p>
+<p>Each item is normalized using <a class="reference internal" href="#prototools.menu.Menu.add_item" title="prototools.menu.Menu.add_item"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_item()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>items</strong> (<em>Iterable</em><em>[</em><em>MenuItem</em><em>]</em>) – A collection of items or
+shorthand items to add.</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">add_items</span><span class="p">([</span><span class="s2">"Accounts"</span><span class="p">,</span> <span class="s2">"Settings"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">add_items</span><span class="p">([(</span><span class="s2">"Accounts"</span><span class="p">,</span> <span class="n">show_accounts</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Settings"</span><span class="p">,</span> <span class="n">settings</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">add_items</span><span class="p">(((</span><span class="s2">"Accounts"</span><span class="p">,</span> <span class="n">show_accounts</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Settings"</span><span class="p">,</span> <span class="n">settings</span><span class="p">)))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.Menu.add_submenu">
+<span class="sig-name descname"><span class="pre">add_submenu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">submenu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><span class="pre">Menu</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><span class="pre">Menu</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#prototools.menu.items.SubmenuItem" title="prototools.menu.items.SubmenuItem"><span class="pre">SubmenuItem</span></a></span></span><a class="headerlink" href="#prototools.menu.Menu.add_submenu" title="Link to this definition">¶</a></dt>
+<dd><p>Add a submenu item.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> (<em>str</em>) – Text displayed for the submenu.</p></li>
+<li><p><strong>submenu</strong> (<a class="reference internal" href="#prototools.menu.Menu" title="prototools.menu.Menu"><em>Menu</em></a><em> | </em><em>Callable</em><em>[</em><em>[</em><em>]</em><em>, </em><a class="reference internal" href="#prototools.menu.Menu" title="prototools.menu.Menu"><em>Menu</em></a><em>]</em>) – Menu instance or callable
+returning a menu.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The created submenu item.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#prototools.menu.items.SubmenuItem" title="prototools.menu.items.SubmenuItem">SubmenuItem</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.Menu.current_index">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">current_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#prototools.menu.Menu.current_index" title="Link to this definition">¶</a></dt>
+<dd><p>Index of the currently highlighted item.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.Menu.current_item">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">current_item</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#prototools.menu.items.Item" title="prototools.menu.items.Item"><span class="pre">Item</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#prototools.menu.Menu.current_item" title="Link to this definition">¶</a></dt>
+<dd><p>Return the currently highlighted item.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.Menu.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.menu.Menu.draw" title="Link to this definition">¶</a></dt>
+<dd><p>Render the menu to <code class="docutils literal notranslate"><span class="pre">stdout</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.Menu.has_parent">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">has_parent</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#prototools.menu.Menu.has_parent" title="Link to this definition">¶</a></dt>
+<dd><p>Whether this menu has a parent menu.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.Menu.is_empty">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_empty</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#prototools.menu.Menu.is_empty" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the menu has no items.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.Menu.is_running">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_running</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#prototools.menu.Menu.is_running" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the menu interaction loop is running.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.Menu.items">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">items</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#prototools.menu.items.Item" title="prototools.menu.items.Item"><span class="pre">Item</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.menu.Menu.items" title="Link to this definition">¶</a></dt>
+<dd><p>Items currently belonging to the menu.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.Menu.move">
+<span class="sig-name descname"><span class="pre">move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.navigation.NavigationAction" title="prototools.keyboard.navigation.NavigationAction"><span class="pre">NavigationAction</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prototools.menu.Menu.move" title="Link to this definition">¶</a></dt>
+<dd><p>Move the current selection.</p>
+<p>Selection wraps around at the beginning and end of the list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>action</strong> (<a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.navigation.NavigationAction" title="prototools.keyboard.navigation.NavigationAction"><em>NavigationAction</em></a>) – Navigation action.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The new current index.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.Menu.next">
+<span class="sig-name descname"><span class="pre">next</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prototools.menu.Menu.next" title="Link to this definition">¶</a></dt>
+<dd><p>Move to the next item.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The new current index.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.Menu.parent">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parent</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><span class="pre">Menu</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#prototools.menu.Menu.parent" title="Link to this definition">¶</a></dt>
+<dd><p>Parent menu, if this menu is a submenu.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.Menu.previous">
+<span class="sig-name descname"><span class="pre">previous</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prototools.menu.Menu.previous" title="Link to this definition">¶</a></dt>
+<dd><p>Move to the previous item.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The new current index.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.Menu.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#prototools.menu.Menu.render" title="Link to this definition">¶</a></dt>
+<dd><p>Render the menu as string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The fully composed menu string representation.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.Menu.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.menu.Menu.reset" title="Link to this definition">¶</a></dt>
+<dd><p>Reset menu interaction state.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.Menu.returned_value">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">returned_value</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#prototools.menu.Menu.returned_value" title="Link to this definition">¶</a></dt>
+<dd><p>Value returned by the most recently executed item.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.Menu.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="headerlink" href="#prototools.menu.Menu.run" title="Link to this definition">¶</a></dt>
+<dd><p>Run the menu interactively.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The final returned value from the runner session.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Any</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.Menu.select">
+<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult"><span class="pre">ItemResult</span></a></span></span><a class="headerlink" href="#prototools.menu.Menu.select" title="Link to this definition">¶</a></dt>
+<dd><p>Select and execute an item.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">index</span></code> is omitted, execute the currently highlighted item.
+Otherwise, move the current position to <code class="docutils literal notranslate"><span class="pre">index</span></code> and execute it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>index</strong> (<em>int</em><em> | </em><em>None</em>) – Zero-based item index. Defaults to
+<code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result produced by the selected item.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#prototools.menu.items.ItemResult" title="prototools.menu.items.ItemResult">ItemResult</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>IndexError</strong> – If <code class="docutils literal notranslate"><span class="pre">index</span></code> is outside the item list.</p></li>
+<li><p><strong>RuntimeError</strong> – If the menu has no items or the selection is invalid.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.Menu.selected_index">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">selected_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#prototools.menu.Menu.selected_index" title="Link to this definition">¶</a></dt>
+<dd><p>Index of the most recently selected item.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="prototools.menu.Menu.selected_item">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">selected_item</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#prototools.menu.items.Item" title="prototools.menu.items.Item"><span class="pre">Item</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#prototools.menu.Menu.selected_item" title="Link to this definition">¶</a></dt>
+<dd><p>Return the most recently selected item.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.Menu.set_parent">
+<span class="sig-name descname"><span class="pre">set_parent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.menu.menu.Menu" title="prototools.menu.menu.Menu"><span class="pre">Menu</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.menu.Menu.set_parent" title="Link to this definition">¶</a></dt>
+<dd><p>Set the parent menu.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>parent</strong> (<a class="reference internal" href="#prototools.menu.Menu" title="prototools.menu.Menu"><em>Menu</em></a><em> | </em><em>None</em>) – The parent menu instance.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.Menu.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.menu.Menu.start" title="Link to this definition">¶</a></dt>
+<dd><p>Mark the menu as running.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.menu.Menu.stop">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.menu.Menu.stop" title="Link to this definition">¶</a></dt>
+<dd><p>Stop the menu.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="prototools.models.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">prototools.models package</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="prototools.keyboard.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">prototools.keyboard package</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2021 - 2026, leugimkm
+            </div>
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">prototools.menu package</a><ul>
+<li><a class="reference internal" href="#submodules">Submodules</a></li>
+<li><a class="reference internal" href="#module-prototools.menu.composer">prototools.menu.composer module</a><ul>
+<li><a class="reference internal" href="#prototools.menu.composer.Composer"><code class="docutils literal notranslate"><span class="pre">Composer</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.menu.composer.Composer.compose"><code class="docutils literal notranslate"><span class="pre">Composer.compose()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.composer.Composer.layout"><code class="docutils literal notranslate"><span class="pre">Composer.layout</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.composer.Composer.render"><code class="docutils literal notranslate"><span class="pre">Composer.render()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.composer.Composer.style"><code class="docutils literal notranslate"><span class="pre">Composer.style</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-prototools.menu.items">prototools.menu.items module</a><ul>
+<li><a class="reference internal" href="#prototools.menu.items.BackItem"><code class="docutils literal notranslate"><span class="pre">BackItem</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.menu.items.BackItem.execute"><code class="docutils literal notranslate"><span class="pre">BackItem.execute()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.menu.items.ExitItem"><code class="docutils literal notranslate"><span class="pre">ExitItem</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.menu.items.ExitItem.execute"><code class="docutils literal notranslate"><span class="pre">ExitItem.execute()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.menu.items.FunctionItem"><code class="docutils literal notranslate"><span class="pre">FunctionItem</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.menu.items.FunctionItem.execute"><code class="docutils literal notranslate"><span class="pre">FunctionItem.execute()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.menu.items.Item"><code class="docutils literal notranslate"><span class="pre">Item</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.menu.items.Item.execute"><code class="docutils literal notranslate"><span class="pre">Item.execute()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.menu.items.ItemResult"><code class="docutils literal notranslate"><span class="pre">ItemResult</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.menu.items.ItemResult.should_back"><code class="docutils literal notranslate"><span class="pre">ItemResult.should_back</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.items.ItemResult.should_exit"><code class="docutils literal notranslate"><span class="pre">ItemResult.should_exit</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.items.ItemResult.submenu"><code class="docutils literal notranslate"><span class="pre">ItemResult.submenu</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.items.ItemResult.value"><code class="docutils literal notranslate"><span class="pre">ItemResult.value</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.menu.items.SubmenuItem"><code class="docutils literal notranslate"><span class="pre">SubmenuItem</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.menu.items.SubmenuItem.execute"><code class="docutils literal notranslate"><span class="pre">SubmenuItem.execute()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.items.SubmenuItem.submenu"><code class="docutils literal notranslate"><span class="pre">SubmenuItem.submenu</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-prototools.menu.menu">prototools.menu.menu module</a><ul>
+<li><a class="reference internal" href="#prototools.menu.menu.ColorSpec"><code class="docutils literal notranslate"><span class="pre">ColorSpec</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.InsetsSpec"><code class="docutils literal notranslate"><span class="pre">InsetsSpec</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.ItemSpec"><code class="docutils literal notranslate"><span class="pre">ItemSpec</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu"><code class="docutils literal notranslate"><span class="pre">Menu</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.add_item"><code class="docutils literal notranslate"><span class="pre">Menu.add_item()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.add_items"><code class="docutils literal notranslate"><span class="pre">Menu.add_items()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.add_submenu"><code class="docutils literal notranslate"><span class="pre">Menu.add_submenu()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.current_index"><code class="docutils literal notranslate"><span class="pre">Menu.current_index</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.current_item"><code class="docutils literal notranslate"><span class="pre">Menu.current_item</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.draw"><code class="docutils literal notranslate"><span class="pre">Menu.draw()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.has_parent"><code class="docutils literal notranslate"><span class="pre">Menu.has_parent</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.is_empty"><code class="docutils literal notranslate"><span class="pre">Menu.is_empty</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.is_running"><code class="docutils literal notranslate"><span class="pre">Menu.is_running</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.items"><code class="docutils literal notranslate"><span class="pre">Menu.items</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.move"><code class="docutils literal notranslate"><span class="pre">Menu.move()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.next"><code class="docutils literal notranslate"><span class="pre">Menu.next()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.parent"><code class="docutils literal notranslate"><span class="pre">Menu.parent</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.previous"><code class="docutils literal notranslate"><span class="pre">Menu.previous()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.render"><code class="docutils literal notranslate"><span class="pre">Menu.render()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.reset"><code class="docutils literal notranslate"><span class="pre">Menu.reset()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.returned_value"><code class="docutils literal notranslate"><span class="pre">Menu.returned_value</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.run"><code class="docutils literal notranslate"><span class="pre">Menu.run()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.select"><code class="docutils literal notranslate"><span class="pre">Menu.select()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.selected_index"><code class="docutils literal notranslate"><span class="pre">Menu.selected_index</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.selected_item"><code class="docutils literal notranslate"><span class="pre">Menu.selected_item</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.set_parent"><code class="docutils literal notranslate"><span class="pre">Menu.set_parent()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.start"><code class="docutils literal notranslate"><span class="pre">Menu.start()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.menu.Menu.stop"><code class="docutils literal notranslate"><span class="pre">Menu.stop()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-prototools.menu.prompt">prototools.menu.prompt module</a><ul>
+<li><a class="reference internal" href="#prototools.menu.prompt.Prompt"><code class="docutils literal notranslate"><span class="pre">Prompt</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.menu.prompt.Prompt.generate"><code class="docutils literal notranslate"><span class="pre">Prompt.generate()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-prototools.menu.runner">prototools.menu.runner module</a><ul>
+<li><a class="reference internal" href="#prototools.menu.runner.Runner"><code class="docutils literal notranslate"><span class="pre">Runner</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.menu.runner.Runner.current_menu"><code class="docutils literal notranslate"><span class="pre">Runner.current_menu</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.runner.Runner.is_root"><code class="docutils literal notranslate"><span class="pre">Runner.is_root</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.runner.Runner.run"><code class="docutils literal notranslate"><span class="pre">Runner.run()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-prototools.menu">Module contents</a><ul>
+<li><a class="reference internal" href="#prototools.menu.ExitItem"><code class="docutils literal notranslate"><span class="pre">ExitItem</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.menu.ExitItem.execute"><code class="docutils literal notranslate"><span class="pre">ExitItem.execute()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.menu.FunctionItem"><code class="docutils literal notranslate"><span class="pre">FunctionItem</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.menu.FunctionItem.execute"><code class="docutils literal notranslate"><span class="pre">FunctionItem.execute()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.menu.Item"><code class="docutils literal notranslate"><span class="pre">Item</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.menu.Item.execute"><code class="docutils literal notranslate"><span class="pre">Item.execute()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.menu.Menu"><code class="docutils literal notranslate"><span class="pre">Menu</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.menu.Menu.add_item"><code class="docutils literal notranslate"><span class="pre">Menu.add_item()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.add_items"><code class="docutils literal notranslate"><span class="pre">Menu.add_items()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.add_submenu"><code class="docutils literal notranslate"><span class="pre">Menu.add_submenu()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.current_index"><code class="docutils literal notranslate"><span class="pre">Menu.current_index</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.current_item"><code class="docutils literal notranslate"><span class="pre">Menu.current_item</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.draw"><code class="docutils literal notranslate"><span class="pre">Menu.draw()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.has_parent"><code class="docutils literal notranslate"><span class="pre">Menu.has_parent</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.is_empty"><code class="docutils literal notranslate"><span class="pre">Menu.is_empty</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.is_running"><code class="docutils literal notranslate"><span class="pre">Menu.is_running</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.items"><code class="docutils literal notranslate"><span class="pre">Menu.items</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.move"><code class="docutils literal notranslate"><span class="pre">Menu.move()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.next"><code class="docutils literal notranslate"><span class="pre">Menu.next()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.parent"><code class="docutils literal notranslate"><span class="pre">Menu.parent</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.previous"><code class="docutils literal notranslate"><span class="pre">Menu.previous()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.render"><code class="docutils literal notranslate"><span class="pre">Menu.render()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.reset"><code class="docutils literal notranslate"><span class="pre">Menu.reset()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.returned_value"><code class="docutils literal notranslate"><span class="pre">Menu.returned_value</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.run"><code class="docutils literal notranslate"><span class="pre">Menu.run()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.select"><code class="docutils literal notranslate"><span class="pre">Menu.select()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.selected_index"><code class="docutils literal notranslate"><span class="pre">Menu.selected_index</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.selected_item"><code class="docutils literal notranslate"><span class="pre">Menu.selected_item</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.set_parent"><code class="docutils literal notranslate"><span class="pre">Menu.set_parent()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.start"><code class="docutils literal notranslate"><span class="pre">Menu.start()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.menu.Menu.stop"><code class="docutils literal notranslate"><span class="pre">Menu.stop()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=cab248f5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    </body>
+</html>

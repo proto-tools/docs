@@ -1,0 +1,792 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="prototools.menu package" href="prototools.menu.html"><link rel="prev" title="prototools.inputs package" href="prototools.inputs.html">
+        <link rel="prefetch" href="_static/logo.png" as="image">
+
+    <link rel="shortcut icon" href="_static/icono.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>prototools.keyboard package - ProtoTools 0.1.32.9 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">ProtoTools 0.1.32.9 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="_static/logo.png" alt="Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="tutorials/index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/building_console_app.html">Building Your First Console App with Prototools</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="modules.html">prototools</a><input aria-label="Toggle navigation of prototools" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="prototools.html">prototools package</a><input aria-label="Toggle navigation of prototools package" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="prototools.colors.html">prototools.colors package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.components.html">prototools.components package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.core.html">prototools.core package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.databases.html">prototools.databases package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.inputs.html">prototools.inputs package</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">prototools.keyboard package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.menu.html">prototools.menu package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.models.html">prototools.models package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.tui.html">prototools.tui package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.utils.html">prototools.utils package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.validators.html">prototools.validators package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about/license.html">License</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project Links</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/proto-tools">GitHub</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://pypi.org/project/prototools">PyPI</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="prototools-keyboard-package">
+<h1>prototools.keyboard package<a class="headerlink" href="#prototools-keyboard-package" title="Link to this heading">¶</a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h2>
+</section>
+<section id="module-prototools.keyboard.base">
+<span id="prototools-keyboard-base-module"></span><h2>prototools.keyboard.base module<a class="headerlink" href="#module-prototools.keyboard.base" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.keyboard.base.KeyAction">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.keyboard.base.</span></span><span class="sig-name descname"><span class="pre">KeyAction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.keyboard.base.KeyAction" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<p>Logical actions mapped from user keyboard inputs.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.KeyAction.DOWN">
+<span class="sig-name descname"><span class="pre">DOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DOWN'</span></span><a class="headerlink" href="#prototools.keyboard.base.KeyAction.DOWN" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.KeyAction.ENTER">
+<span class="sig-name descname"><span class="pre">ENTER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ENTER'</span></span><a class="headerlink" href="#prototools.keyboard.base.KeyAction.ENTER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.KeyAction.ESC">
+<span class="sig-name descname"><span class="pre">ESC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ESC'</span></span><a class="headerlink" href="#prototools.keyboard.base.KeyAction.ESC" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.KeyAction.LEFT">
+<span class="sig-name descname"><span class="pre">LEFT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'LEFT'</span></span><a class="headerlink" href="#prototools.keyboard.base.KeyAction.LEFT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.KeyAction.RIGHT">
+<span class="sig-name descname"><span class="pre">RIGHT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'RIGHT'</span></span><a class="headerlink" href="#prototools.keyboard.base.KeyAction.RIGHT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.KeyAction.UNKNOWN">
+<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'UNKNOWN'</span></span><a class="headerlink" href="#prototools.keyboard.base.KeyAction.UNKNOWN" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.KeyAction.UP">
+<span class="sig-name descname"><span class="pre">UP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'UP'</span></span><a class="headerlink" href="#prototools.keyboard.base.KeyAction.UP" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.keyboard.base.Keyboard">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.keyboard.base.</span></span><span class="sig-name descname"><span class="pre">Keyboard</span></span><a class="headerlink" href="#prototools.keyboard.base.Keyboard" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Cross-platform helper class for detecting keys pressed by the
+user.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.Keyboard.BACKSPACE">
+<span class="sig-name descname"><span class="pre">BACKSPACE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('\x08',</span> <span class="pre">'\x7f')</span></span><a class="headerlink" href="#prototools.keyboard.base.Keyboard.BACKSPACE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.Keyboard.DOWN">
+<span class="sig-name descname"><span class="pre">DOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'\x1b[B'</span></span><a class="headerlink" href="#prototools.keyboard.base.Keyboard.DOWN" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.Keyboard.ENTER">
+<span class="sig-name descname"><span class="pre">ENTER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'\r'</span></span><a class="headerlink" href="#prototools.keyboard.base.Keyboard.ENTER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.Keyboard.ESC">
+<span class="sig-name descname"><span class="pre">ESC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'\x1b'</span></span><a class="headerlink" href="#prototools.keyboard.base.Keyboard.ESC" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.Keyboard.IS_WINDOWS">
+<span class="sig-name descname"><span class="pre">IS_WINDOWS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Final</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#prototools.keyboard.base.Keyboard.IS_WINDOWS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.Keyboard.LEFT">
+<span class="sig-name descname"><span class="pre">LEFT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'\x1b[D'</span></span><a class="headerlink" href="#prototools.keyboard.base.Keyboard.LEFT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.Keyboard.RIGHT">
+<span class="sig-name descname"><span class="pre">RIGHT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'\x1b[C'</span></span><a class="headerlink" href="#prototools.keyboard.base.Keyboard.RIGHT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.Keyboard.SPECIAL_KEYS">
+<span class="sig-name descname"><span class="pre">SPECIAL_KEYS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('\x1b',)</span></span><a class="headerlink" href="#prototools.keyboard.base.Keyboard.SPECIAL_KEYS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.base.Keyboard.UP">
+<span class="sig-name descname"><span class="pre">UP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'\x1b[A'</span></span><a class="headerlink" href="#prototools.keyboard.base.Keyboard.UP" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.keyboard.base.Keyboard.action">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#prototools.keyboard.base.KeyAction" title="prototools.keyboard.base.KeyAction"><span class="pre">KeyAction</span></a></span></span><a class="headerlink" href="#prototools.keyboard.base.Keyboard.action" title="Link to this definition">¶</a></dt>
+<dd><p>Translate a raw key into a logical action.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>key</strong> (<em>str</em><em> | </em><em>bytes</em>) – Raw key or normalized key sequence.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Logical action represented by the key.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#prototools.keyboard.base.KeyAction" title="prototools.keyboard.base.KeyAction">KeyAction</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.keyboard.base.Keyboard.is_enter">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_enter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#prototools.keyboard.base.Keyboard.is_enter" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether the key represents <code class="docutils literal notranslate"><span class="pre">Enter</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>key</strong> (<em>str</em><em> | </em><em>bytes</em>) – Key value to evaluate.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when the key represents <code class="docutils literal notranslate"><span class="pre">Enter</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.keyboard.base.Keyboard.is_escape">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_escape</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#prototools.keyboard.base.Keyboard.is_escape" title="Link to this definition">¶</a></dt>
+<dd><p>Return whether a key represents <code class="docutils literal notranslate"><span class="pre">Escape</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>key</strong> (<em>str</em><em> | </em><em>bytes</em>) – Key value to evaluate.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when the key represents <code class="docutils literal notranslate"><span class="pre">Escape</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.keyboard.base.Keyboard.read">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span></span></span><a class="headerlink" href="#prototools.keyboard.base.Keyboard.read" title="Link to this definition">¶</a></dt>
+<dd><p>Read one key or one complete special-key sequence.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Raw key or normalized special-key sequence.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str | bytes</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="prototools.keyboard.base.Keyboard.read_action">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">read_action</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#prototools.keyboard.base.KeyAction" title="prototools.keyboard.base.KeyAction"><span class="pre">KeyAction</span></a></span></span><a class="headerlink" href="#prototools.keyboard.base.Keyboard.read_action" title="Link to this definition">¶</a></dt>
+<dd><p>Read one key and translate it into a logical action.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Logical action represented by the pressed key.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#prototools.keyboard.base.KeyAction" title="prototools.keyboard.base.KeyAction">KeyAction</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-prototools.keyboard.navigation">
+<span id="prototools-keyboard-navigation-module"></span><h2>prototools.keyboard.navigation module<a class="headerlink" href="#module-prototools.keyboard.navigation" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="prototools.keyboard.navigation.NavigationAction">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.keyboard.navigation.</span></span><span class="sig-name descname"><span class="pre">NavigationAction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#prototools.keyboard.navigation.NavigationAction" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<p>Navigation actions understood by interactive menus.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.navigation.NavigationAction.NEXT">
+<span class="sig-name descname"><span class="pre">NEXT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'next'</span></span><a class="headerlink" href="#prototools.keyboard.navigation.NavigationAction.NEXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="prototools.keyboard.navigation.NavigationAction.PREVIOUS">
+<span class="sig-name descname"><span class="pre">PREVIOUS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'previous'</span></span><a class="headerlink" href="#prototools.keyboard.navigation.NavigationAction.PREVIOUS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="prototools.keyboard.navigation.arrow_movement">
+<span class="sig-prename descclassname"><span class="pre">prototools.keyboard.navigation.</span></span><span class="sig-name descname"><span class="pre">arrow_movement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.keyboard.base.KeyAction" title="prototools.keyboard.base.KeyAction"><span class="pre">KeyAction</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#prototools.keyboard.navigation.arrow_movement" title="Link to this definition">¶</a></dt>
+<dd><p>Move an object according to a keyboard action.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>event</strong> (<a class="reference internal" href="#prototools.keyboard.base.KeyAction" title="prototools.keyboard.base.KeyAction"><em>KeyAction</em></a><em> | </em><em>str</em>) – Keyboard action.</p></li>
+<li><p><strong>function</strong> (<em>Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Function called with movement
+coordinates.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">False</span></code> when movement should stop, otherwise <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="prototools.keyboard.navigation.get_option">
+<span class="sig-prename descclassname"><span class="pre">prototools.keyboard.navigation.</span></span><span class="sig-name descname"><span class="pre">get_option</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pad</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prototools.keyboard.navigation.get_option" title="Link to this definition">¶</a></dt>
+<dd><p>Get the selected option using keyboard navigation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>options</strong> (<em>Sequence</em><em>[</em><em>Any</em><em>]</em>) – Available options.</p></li>
+<li><p><strong>width</strong> (<em>int</em>) – Available terminal width.</p></li>
+<li><p><strong>pad</strong> (<em>int</em>) – Additional horizontal padding.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Index of the selected option.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="prototools.keyboard.navigation.move_arrow">
+<span class="sig-prename descclassname"><span class="pre">prototools.keyboard.navigation.</span></span><span class="sig-name descname"><span class="pre">move_arrow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pressed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.keyboard.base.KeyAction" title="prototools.keyboard.base.KeyAction"><span class="pre">KeyAction</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">KeyAction.ESC</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clear</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.keyboard.navigation.move_arrow" title="Link to this definition">¶</a></dt>
+<dd><p>Continuously listen for keyboard input to move an object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>function</strong> (<em>Callable</em><em>[</em><em>...</em><em>, </em><em>None</em><em>]</em>) – Function executed on every valid
+movement event.</p></li>
+<li><p><strong>pressed</strong> (<a class="reference internal" href="#prototools.keyboard.base.KeyAction" title="prototools.keyboard.base.KeyAction"><em>KeyAction</em></a><em> | </em><em>str</em>) – Action that stops the loop. Defaults
+to <code class="docutils literal notranslate"><span class="pre">KeyAction.ESC</span></code>.</p></li>
+<li><p><strong>clear</strong> (<em>bool</em>) – Whether to clear the terminal before starting.
+Defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="prototools.keyboard.navigation.move_position">
+<span class="sig-prename descclassname"><span class="pre">prototools.keyboard.navigation.</span></span><span class="sig-name descname"><span class="pre">move_position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#prototools.keyboard.navigation.NavigationAction" title="prototools.keyboard.navigation.NavigationAction"><span class="pre">NavigationAction</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#prototools.keyboard.base.KeyAction" title="prototools.keyboard.base.KeyAction"><span class="pre">KeyAction</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#prototools.keyboard.navigation.move_position" title="Link to this definition">¶</a></dt>
+<dd><p>Return the next position after a navigation action.</p>
+<p>Navigation wraps around when reaching either end.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<em>int</em>) – Current zero-based position.</p></li>
+<li><p><strong>size</strong> (<em>int</em>) – Number of available items.</p></li>
+<li><p><strong>action</strong> (<a class="reference internal" href="#prototools.keyboard.navigation.NavigationAction" title="prototools.keyboard.navigation.NavigationAction"><em>NavigationAction</em></a><em> | </em><a class="reference internal" href="#prototools.keyboard.base.KeyAction" title="prototools.keyboard.base.KeyAction"><em>KeyAction</em></a><em> | </em><em>str</em>) – Navigation action
+or key event (<code class="docutils literal notranslate"><span class="pre">KeyAction.UP</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;DOWN&quot;</span></code>, etc.).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The new zero-based position.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">position</span></code> is outside the valide range.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-prototools.keyboard.typing">
+<span id="prototools-keyboard-typing-module"></span><h2>prototools.keyboard.typing module<a class="headerlink" href="#module-prototools.keyboard.typing" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="prototools.keyboard.typing.press">
+<span class="sig-prename descclassname"><span class="pre">prototools.keyboard.typing.</span></span><span class="sig-name descname"><span class="pre">press</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keys</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">presses</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interval</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_pause</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.keyboard.typing.press" title="Link to this definition">¶</a></dt>
+<dd><p>Performs a keyboard key press down, followed by a release.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>key</strong> (<em>str</em><em> | </em><em>list</em><em>[</em><em>str</em><em>]</em>) – The key to be pressed. Valid names are
+listed in <code class="docutils literal notranslate"><span class="pre">KEYBOARD_KEYS</span></code>. Can also be a list of such
+strings.</p></li>
+<li><p><strong>presses</strong> (<em>integer</em>) – The number of press repetitions. Defaults to
+<code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+<li><p><strong>interval</strong> (<em>float</em>) – How many seconds between each press. Defaults
+to <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></li>
+<li><p><strong>_pause</strong> (<em>bool</em>) – Pause flag. Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="prototools.keyboard.typing.typewrite">
+<span class="sig-prename descclassname"><span class="pre">prototools.keyboard.typing.</span></span><span class="sig-name descname"><span class="pre">typewrite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interval</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_pause</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.keyboard.typing.typewrite" title="Link to this definition">¶</a></dt>
+<dd><p>Performs a keyboard key press down, followed by a release, for
+each of the characters in message.</p>
+<p>The message argument can also be list of strings, in which case
+any valid keyboard name can be used.
+Since this performs a sequence of keyboard presses and does not
+hold down keys, it cannot be used to perform keyboard shortcuts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> (<em>str</em><em> | </em><em>list</em><em>[</em><em>str</em><em>]</em>) – If a string, the characters to be
+pressed. If a list, the key names of the keys to press
+in order. Valid names are listed in <code class="docutils literal notranslate"><span class="pre">KEYBOARD_KEYS</span></code>.</p></li>
+<li><p><strong>interval</strong> (<em>float</em>) – Seconds in between each press. Defaults to
+<code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p></li>
+<li><p><strong>_pause</strong> (<em>bool</em>) – Pause flag. Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-prototools.keyboard.windows">
+<span id="prototools-keyboard-windows-module"></span><h2>prototools.keyboard.windows module<a class="headerlink" href="#module-prototools.keyboard.windows" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="prototools.keyboard.windows.is_shift_character">
+<span class="sig-prename descclassname"><span class="pre">prototools.keyboard.windows.</span></span><span class="sig-name descname"><span class="pre">is_shift_character</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">character</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#prototools.keyboard.windows.is_shift_character" title="Link to this definition">¶</a></dt>
+<dd><p>Returns True if the character is a keyboard key that would
+require the shift key to be held down, such as uppercase letters or
+the symbols on the keyboard’s number row.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>character</strong> (<em>str</em>) – Keyboard key.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the character requires shift.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="prototools.keyboard.windows.key_down">
+<span class="sig-prename descclassname"><span class="pre">prototools.keyboard.windows.</span></span><span class="sig-name descname"><span class="pre">key_down</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.keyboard.windows.key_down" title="Link to this definition">¶</a></dt>
+<dd><p>Performs a keyboard key press down without release. This will put
+that key in a held down state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>key</strong> (<em>str</em>) – The key to be pressed down. Valid names are listed in
+<code class="docutils literal notranslate"><span class="pre">KEY_NAMES</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="prototools.keyboard.windows.key_up">
+<span class="sig-prename descclassname"><span class="pre">prototools.keyboard.windows.</span></span><span class="sig-name descname"><span class="pre">key_up</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#prototools.keyboard.windows.key_up" title="Link to this definition">¶</a></dt>
+<dd><p>Performs a keyboard key release (without the press down
+beforehand).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>key</strong> (<em>str</em>) – The key to be released up. Valid names are listed in
+<code class="docutils literal notranslate"><span class="pre">KEY_NAMES</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-prototools.keyboard">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-prototools.keyboard" title="Link to this heading">¶</a></h2>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="prototools.menu.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">prototools.menu package</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="prototools.inputs.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">prototools.inputs package</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2021 - 2026, leugimkm
+            </div>
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">prototools.keyboard package</a><ul>
+<li><a class="reference internal" href="#submodules">Submodules</a></li>
+<li><a class="reference internal" href="#module-prototools.keyboard.base">prototools.keyboard.base module</a><ul>
+<li><a class="reference internal" href="#prototools.keyboard.base.KeyAction"><code class="docutils literal notranslate"><span class="pre">KeyAction</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.keyboard.base.KeyAction.DOWN"><code class="docutils literal notranslate"><span class="pre">KeyAction.DOWN</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.KeyAction.ENTER"><code class="docutils literal notranslate"><span class="pre">KeyAction.ENTER</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.KeyAction.ESC"><code class="docutils literal notranslate"><span class="pre">KeyAction.ESC</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.KeyAction.LEFT"><code class="docutils literal notranslate"><span class="pre">KeyAction.LEFT</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.KeyAction.RIGHT"><code class="docutils literal notranslate"><span class="pre">KeyAction.RIGHT</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.KeyAction.UNKNOWN"><code class="docutils literal notranslate"><span class="pre">KeyAction.UNKNOWN</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.KeyAction.UP"><code class="docutils literal notranslate"><span class="pre">KeyAction.UP</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.keyboard.base.Keyboard"><code class="docutils literal notranslate"><span class="pre">Keyboard</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.keyboard.base.Keyboard.BACKSPACE"><code class="docutils literal notranslate"><span class="pre">Keyboard.BACKSPACE</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.Keyboard.DOWN"><code class="docutils literal notranslate"><span class="pre">Keyboard.DOWN</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.Keyboard.ENTER"><code class="docutils literal notranslate"><span class="pre">Keyboard.ENTER</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.Keyboard.ESC"><code class="docutils literal notranslate"><span class="pre">Keyboard.ESC</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.Keyboard.IS_WINDOWS"><code class="docutils literal notranslate"><span class="pre">Keyboard.IS_WINDOWS</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.Keyboard.LEFT"><code class="docutils literal notranslate"><span class="pre">Keyboard.LEFT</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.Keyboard.RIGHT"><code class="docutils literal notranslate"><span class="pre">Keyboard.RIGHT</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.Keyboard.SPECIAL_KEYS"><code class="docutils literal notranslate"><span class="pre">Keyboard.SPECIAL_KEYS</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.Keyboard.UP"><code class="docutils literal notranslate"><span class="pre">Keyboard.UP</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.Keyboard.action"><code class="docutils literal notranslate"><span class="pre">Keyboard.action()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.Keyboard.is_enter"><code class="docutils literal notranslate"><span class="pre">Keyboard.is_enter()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.Keyboard.is_escape"><code class="docutils literal notranslate"><span class="pre">Keyboard.is_escape()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.Keyboard.read"><code class="docutils literal notranslate"><span class="pre">Keyboard.read()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.base.Keyboard.read_action"><code class="docutils literal notranslate"><span class="pre">Keyboard.read_action()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-prototools.keyboard.navigation">prototools.keyboard.navigation module</a><ul>
+<li><a class="reference internal" href="#prototools.keyboard.navigation.NavigationAction"><code class="docutils literal notranslate"><span class="pre">NavigationAction</span></code></a><ul>
+<li><a class="reference internal" href="#prototools.keyboard.navigation.NavigationAction.NEXT"><code class="docutils literal notranslate"><span class="pre">NavigationAction.NEXT</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.navigation.NavigationAction.PREVIOUS"><code class="docutils literal notranslate"><span class="pre">NavigationAction.PREVIOUS</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#prototools.keyboard.navigation.arrow_movement"><code class="docutils literal notranslate"><span class="pre">arrow_movement()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.navigation.get_option"><code class="docutils literal notranslate"><span class="pre">get_option()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.navigation.move_arrow"><code class="docutils literal notranslate"><span class="pre">move_arrow()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.navigation.move_position"><code class="docutils literal notranslate"><span class="pre">move_position()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-prototools.keyboard.typing">prototools.keyboard.typing module</a><ul>
+<li><a class="reference internal" href="#prototools.keyboard.typing.press"><code class="docutils literal notranslate"><span class="pre">press()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.typing.typewrite"><code class="docutils literal notranslate"><span class="pre">typewrite()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-prototools.keyboard.windows">prototools.keyboard.windows module</a><ul>
+<li><a class="reference internal" href="#prototools.keyboard.windows.is_shift_character"><code class="docutils literal notranslate"><span class="pre">is_shift_character()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.windows.key_down"><code class="docutils literal notranslate"><span class="pre">key_down()</span></code></a></li>
+<li><a class="reference internal" href="#prototools.keyboard.windows.key_up"><code class="docutils literal notranslate"><span class="pre">key_up()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-prototools.keyboard">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=cab248f5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    </body>
+</html>
