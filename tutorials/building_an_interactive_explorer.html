@@ -1,0 +1,647 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Building a Math Solver CLI" href="building_a_math_solver.html"><link rel="prev" title="Building a Temperature Converter" href="building_a_temperature_converter.html">
+        <link rel="prefetch" href="../_static/logo.png" as="image">
+
+    <link rel="shortcut icon" href="../_static/icono.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Building an Interactive Explorer - ProtoTools 0.1.33 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">ProtoTools 0.1.33 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../_static/logo.png" alt="Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="building_console_app.html">Building Your First Console App with Prototools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building_an_interactive_calculator.html">Building an Interactive Calculator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building_a_temperature_converter.html">Building a Temperature Converter</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Building an Interactive Explorer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building_a_math_solver.html">Building a Math Solver CLI</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/index.html">Guides</a><input aria-label="Toggle navigation of Guides" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/recipes.html">Quick Start Recipes</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules.html">prototools</a><input aria-label="Toggle navigation of prototools" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../prototools.html">prototools package</a><input aria-label="Toggle navigation of prototools package" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../prototools.colors.html">prototools.colors package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../prototools.components.html">prototools.components package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../prototools.core.html">prototools.core package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../prototools.databases.html">prototools.databases package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../prototools.inputs.html">prototools.inputs package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../prototools.keyboard.html">prototools.keyboard package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../prototools.menu.html">prototools.menu package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../prototools.models.html">prototools.models package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../prototools.tui.html">prototools.tui package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../prototools.utils.html">prototools.utils package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../prototools.validators.html">prototools.validators package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../explanation/index.html">Explanation</a><input aria-label="Toggle navigation of Explanation" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/architecture_and_design.html">Architecture and Design</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/code_of_conduct.html">Code of Conduct</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project Links</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/proto-tools">GitHub</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://pypi.org/project/prototools">PyPI</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="building-an-interactive-explorer">
+<span id="id1"></span><h1>Building an Interactive Explorer<a class="headerlink" href="#building-an-interactive-explorer" title="Link to this heading">¶</a></h1>
+<p>In this tutorial, you will build an interactive command-line explorer using
+<code class="docutils literal notranslate"><span class="pre">prototools</span></code> to browse The Zen of Python, Python contributors, popular
+libraries, and the current version string.</p>
+<p>This guide shows how to structure nested menus with <code class="docutils literal notranslate"><span class="pre">SubmenuItem</span></code> and
+<code class="docutils literal notranslate"><span class="pre">FunctionItem</span></code>, style text with color helpers, and render framed output with
+<code class="docutils literal notranslate"><span class="pre">Box</span></code> and <code class="docutils literal notranslate"><span class="pre">OrnateBox</span></code>.</p>
+<div class="admonition-what-you-will-learn admonition">
+<p class="admonition-title">What You Will Learn</p>
+<p>By the end of this tutorial, you will be able to:</p>
+<ul class="simple">
+<li><p>Build hierarchical menus with <code class="docutils literal notranslate"><span class="pre">Menu</span></code>, <code class="docutils literal notranslate"><span class="pre">SubmenuItem</span></code>, and <code class="docutils literal notranslate"><span class="pre">FunctionItem</span></code>.</p></li>
+<li><p>Pass positional (<code class="docutils literal notranslate"><span class="pre">args</span></code>) and keyword (<code class="docutils literal notranslate"><span class="pre">kwargs</span></code>) arguments to menu
+actions.</p></li>
+<li><p>Apply terminal colors using <code class="docutils literal notranslate"><span class="pre">cyan</span></code>, <code class="docutils literal notranslate"><span class="pre">green</span></code>, <code class="docutils literal notranslate"><span class="pre">magenta</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">yellow</span></code> from <code class="docutils literal notranslate"><span class="pre">prototools.colors</span></code>.</p></li>
+<li><p>Format single-block and multi-line output with <code class="docutils literal notranslate"><span class="pre">Box</span></code> and <code class="docutils literal notranslate"><span class="pre">OrnateBox</span></code>.</p></li>
+</ul>
+</div>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<p>Ensure <code class="docutils literal notranslate"><span class="pre">prototools</span></code> is installed in your project environment:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">uv add prototools</span>
+</pre></div>
+</div>
+</section>
+<section id="project-setup">
+<h2>Project Setup<a class="headerlink" href="#project-setup" title="Link to this heading">¶</a></h2>
+<p>Create a file named <code class="docutils literal notranslate"><span class="pre">explorer.py</span></code> and import the color helpers, box
+components, and menu classes:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prototools.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">cyan</span><span class="p">,</span> <span class="n">green</span><span class="p">,</span> <span class="n">magenta</span><span class="p">,</span> <span class="n">yellow</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prototools.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">OrnateBox</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prototools.menu</span><span class="w"> </span><span class="kn">import</span> <span class="n">FunctionItem</span><span class="p">,</span> <span class="n">Menu</span><span class="p">,</span> <span class="n">SubmenuItem</span>
+</pre></div>
+</div>
+</section>
+<section id="defining-data-and-styled-lists">
+<h2>Defining Data and Styled Lists<a class="headerlink" href="#defining-data-and-styled-lists" title="Link to this heading">¶</a></h2>
+<p>Define <code class="docutils literal notranslate"><span class="pre">version</span></code>, the Zen text block, and formatted lists for contributors
+and libraries using <code class="docutils literal notranslate"><span class="pre">green(...)</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="hll"><span class="n">version</span> <span class="o">=</span> <span class="s2">"Current version: 0.1.6"</span>
+</span>
+<span class="hll"><span class="n">contributors</span> <span class="o">=</span> <span class="p">[</span>
+</span>    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Guido Van Rossum'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Creator of Python programming language"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Tim Peters'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Author of 'The Zen of Python' and the Timsort algorithm"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Adrian Holovaty'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Co-creator of Django web framework"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Jacob Kaplan-Moss'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Co-creator of Django web framework"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Wes McKinney'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Creator of the pandas data analysis library"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Pauli Virtanen'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Lead developer and major contributor to SciPy"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Armin Ronacher'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Creator of Flask web framework and Jinja2"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="hll"><span class="n">libraries</span> <span class="o">=</span> <span class="p">[</span>
+</span>    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'BeautifulSoup'</span><span class="p">)</span><span class="si">}</span><span class="s2">: HTML/XML parsing &amp; web scraping"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Django'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Full-stack web framework"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Flask'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Lightweight micro web framework"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Matplotlib'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Data visualization &amp; plotting"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'NLTK'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Natural Language Processing (NLP)"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'NumPy'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Numerical computing &amp; arrays"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'OpenCV'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Computer vision &amp; image/video processing"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Pandas'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Data manipulation &amp; tabular analysis"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Pillow'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Basic image editing &amp; processing"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'PyGame'</span><span class="p">)</span><span class="si">}</span><span class="s2">: 2D game development"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Requests'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Simple HTTP requests"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'SQLAlchemy'</span><span class="p">)</span><span class="si">}</span><span class="s2">: SQL toolkit &amp; ORM"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'SciPy'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Scientific &amp; technical computing"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'TensorFlow'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Machine learning &amp; AI"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"""</span><span class="se">\</span>
+<span class="s2">    Beautiful is better than ugly.</span>
+<span class="s2">    Explicit is better than implicit.</span>
+<span class="s2">    Simple is better than complex.</span>
+<span class="s2">    Complex is better than complicated.</span>
+<span class="s2">    Flat is better than nested.</span>
+<span class="s2">    Sparse is better than dense.</span>
+<span class="s2">    Readability counts.</span>
+<span class="s2">    Special cases aren't special enough to break the rules.</span>
+<span class="s2">    Although practicality beats purity.</span>
+<span class="s2">    Errors should never pass silently.</span>
+<span class="s2">    Unless explicitly silenced.</span>
+<span class="s2">    In the face of ambiguity, refuse the temptation to guess.</span>
+<span class="s2">    There should be one-- and preferably only one --obvious way to do it.</span>
+<span class="s2">    Although that way may not be obvious at first unless you're Dutch.</span>
+<span class="s2">    Now is better than never.</span>
+<span class="s2">    Although never is often better than *right* now.</span>
+<span class="s2">    If the implementation is hard to explain, it's a bad idea.</span>
+<span class="s2">    If the implementation is easy to explain, it may be a good idea.</span>
+<span class="s2">    Namespaces are one honking great idea -- let's do more of those!</span>
+<span class="s2">"""</span>
+</pre></div>
+</div>
+</section>
+<section id="defining-display-handlers">
+<h2>Defining Display Handlers<a class="headerlink" href="#defining-display-handlers" title="Link to this heading">¶</a></h2>
+<p>Define <code class="docutils literal notranslate"><span class="pre">zen</span></code> to print the Zen text inside an <code class="docutils literal notranslate"><span class="pre">OrnateBox</span></code> tinted yellow, and
+<code class="docutils literal notranslate"><span class="pre">show</span></code> to render strings inside a <code class="docutils literal notranslate"><span class="pre">Box</span></code> or print each line of a list:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">zen</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">OrnateBox</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">yellow</span><span class="p">(</span><span class="n">text</span><span class="p">))</span><span class="o">.</span><span class="n">to_str</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">Box</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">to_str</span><span class="p">())</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="building-submenus-and-the-main-menu">
+<h2>Building Submenus and the Main Menu<a class="headerlink" href="#building-submenus-and-the-main-menu" title="Link to this heading">¶</a></h2>
+<p>Create child menus (<code class="docutils literal notranslate"><span class="pre">menu_zen</span></code> and <code class="docutils literal notranslate"><span class="pre">menu_users</span></code>) and attach them to the
+main <code class="docutils literal notranslate"><span class="pre">Menu</span></code> using <code class="docutils literal notranslate"><span class="pre">SubmenuItem</span></code> and <code class="docutils literal notranslate"><span class="pre">FunctionItem</span></code> before calling
+<code class="docutils literal notranslate"><span class="pre">menu.run()</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="hll"><span class="n">menu_zen</span> <span class="o">=</span> <span class="n">Menu</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">yellow</span><span class="p">(</span><span class="s2">"Zen of Python"</span><span class="p">),</span> <span class="n">items</span><span class="o">=</span><span class="p">((</span><span class="s2">"Show zen"</span><span class="p">,</span> <span class="n">zen</span><span class="p">),))</span>
+</span><span class="n">menu_users</span> <span class="o">=</span> <span class="n">Menu</span><span class="p">(</span>
+<span class="hll">    <span class="n">title</span><span class="o">=</span><span class="n">cyan</span><span class="p">(</span><span class="s2">"Contributors"</span><span class="p">),</span> <span class="n">items</span><span class="o">=</span><span class="p">((</span><span class="s2">"List of contributors"</span><span class="p">,</span> <span class="n">show</span><span class="p">,</span> <span class="p">(</span><span class="n">contributors</span><span class="p">,)),)</span>
+</span><span class="p">)</span>
+
+<span class="n">menu</span> <span class="o">=</span> <span class="n">Menu</span><span class="p">(</span>
+<span class="hll">    <span class="n">title</span><span class="o">=</span><span class="n">magenta</span><span class="p">(</span><span class="s2">"Prototools"</span><span class="p">),</span>
+</span><span class="hll">    <span class="n">items</span><span class="o">=</span><span class="p">(</span>
+</span><span class="hll">        <span class="n">SubmenuItem</span><span class="p">(</span><span class="s2">"The Zen of Python"</span><span class="p">,</span> <span class="n">submenu</span><span class="o">=</span><span class="n">menu_zen</span><span class="p">),</span>
+</span><span class="hll">        <span class="n">SubmenuItem</span><span class="p">(</span><span class="s2">"Python Contributors"</span><span class="p">,</span> <span class="n">submenu</span><span class="o">=</span><span class="n">menu_users</span><span class="p">),</span>
+</span><span class="hll">        <span class="n">FunctionItem</span><span class="p">(</span><span class="s2">"Libraries"</span><span class="p">,</span> <span class="n">show</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="n">libraries</span><span class="p">}),</span>
+</span><span class="hll">        <span class="n">FunctionItem</span><span class="p">(</span><span class="s2">"Prototools version"</span><span class="p">,</span> <span class="n">show</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="n">version</span><span class="p">}),</span>
+</span><span class="hll">    <span class="p">),</span>
+</span><span class="hll"><span class="p">)</span>
+</span><span class="n">menu</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="running-the-application">
+<h2>Running the Application<a class="headerlink" href="#running-the-application" title="Link to this heading">¶</a></h2>
+<p>Run the explorer from the terminal:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="hll"><span class="go">uv run explorer.py</span>
+</span></pre></div>
+</div>
+<p>Navigate into submenus or select <code class="docutils literal notranslate"><span class="pre">FunctionItem</span></code> entries to view the formatted
+output.</p>
+<p>Your complete script should match <code class="docutils literal notranslate"><span class="pre">examples/tutorials/explorer.py</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prototools.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">cyan</span><span class="p">,</span> <span class="n">green</span><span class="p">,</span> <span class="n">magenta</span><span class="p">,</span> <span class="n">yellow</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prototools.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">OrnateBox</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prototools.menu</span><span class="w"> </span><span class="kn">import</span> <span class="n">FunctionItem</span><span class="p">,</span> <span class="n">Menu</span><span class="p">,</span> <span class="n">SubmenuItem</span>
+
+<span class="n">version</span> <span class="o">=</span> <span class="s2">"Current version: 0.1.6"</span>
+
+<span class="n">contributors</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Guido Van Rossum'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Creator of Python programming language"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Tim Peters'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Author of 'The Zen of Python' and the Timsort algorithm"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Adrian Holovaty'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Co-creator of Django web framework"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Jacob Kaplan-Moss'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Co-creator of Django web framework"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Wes McKinney'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Creator of the pandas data analysis library"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Pauli Virtanen'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Lead developer and major contributor to SciPy"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Armin Ronacher'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Creator of Flask web framework and Jinja2"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">libraries</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'BeautifulSoup'</span><span class="p">)</span><span class="si">}</span><span class="s2">: HTML/XML parsing &amp; web scraping"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Django'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Full-stack web framework"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Flask'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Lightweight micro web framework"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Matplotlib'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Data visualization &amp; plotting"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'NLTK'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Natural Language Processing (NLP)"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'NumPy'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Numerical computing &amp; arrays"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'OpenCV'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Computer vision &amp; image/video processing"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Pandas'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Data manipulation &amp; tabular analysis"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Pillow'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Basic image editing &amp; processing"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'PyGame'</span><span class="p">)</span><span class="si">}</span><span class="s2">: 2D game development"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'Requests'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Simple HTTP requests"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'SQLAlchemy'</span><span class="p">)</span><span class="si">}</span><span class="s2">: SQL toolkit &amp; ORM"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'SciPy'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Scientific &amp; technical computing"</span><span class="p">,</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">green</span><span class="p">(</span><span class="s1">'TensorFlow'</span><span class="p">)</span><span class="si">}</span><span class="s2">: Machine learning &amp; AI"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"""</span><span class="se">\</span>
+<span class="s2">    Beautiful is better than ugly.</span>
+<span class="s2">    Explicit is better than implicit.</span>
+<span class="s2">    Simple is better than complex.</span>
+<span class="s2">    Complex is better than complicated.</span>
+<span class="s2">    Flat is better than nested.</span>
+<span class="s2">    Sparse is better than dense.</span>
+<span class="s2">    Readability counts.</span>
+<span class="s2">    Special cases aren't special enough to break the rules.</span>
+<span class="s2">    Although practicality beats purity.</span>
+<span class="s2">    Errors should never pass silently.</span>
+<span class="s2">    Unless explicitly silenced.</span>
+<span class="s2">    In the face of ambiguity, refuse the temptation to guess.</span>
+<span class="s2">    There should be one-- and preferably only one --obvious way to do it.</span>
+<span class="s2">    Although that way may not be obvious at first unless you're Dutch.</span>
+<span class="s2">    Now is better than never.</span>
+<span class="s2">    Although never is often better than *right* now.</span>
+<span class="s2">    If the implementation is hard to explain, it's a bad idea.</span>
+<span class="s2">    If the implementation is easy to explain, it may be a good idea.</span>
+<span class="s2">    Namespaces are one honking great idea -- let's do more of those!</span>
+<span class="s2">"""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">zen</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">OrnateBox</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">yellow</span><span class="p">(</span><span class="n">text</span><span class="p">))</span><span class="o">.</span><span class="n">to_str</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">Box</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">to_str</span><span class="p">())</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+
+
+<span class="n">menu_zen</span> <span class="o">=</span> <span class="n">Menu</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">yellow</span><span class="p">(</span><span class="s2">"Zen of Python"</span><span class="p">),</span> <span class="n">items</span><span class="o">=</span><span class="p">((</span><span class="s2">"Show zen"</span><span class="p">,</span> <span class="n">zen</span><span class="p">),))</span>
+<span class="n">menu_users</span> <span class="o">=</span> <span class="n">Menu</span><span class="p">(</span>
+    <span class="n">title</span><span class="o">=</span><span class="n">cyan</span><span class="p">(</span><span class="s2">"Contributors"</span><span class="p">),</span> <span class="n">items</span><span class="o">=</span><span class="p">((</span><span class="s2">"List of contributors"</span><span class="p">,</span> <span class="n">show</span><span class="p">,</span> <span class="p">(</span><span class="n">contributors</span><span class="p">,)),)</span>
+<span class="p">)</span>
+
+<span class="n">menu</span> <span class="o">=</span> <span class="n">Menu</span><span class="p">(</span>
+    <span class="n">title</span><span class="o">=</span><span class="n">magenta</span><span class="p">(</span><span class="s2">"Prototools"</span><span class="p">),</span>
+    <span class="n">items</span><span class="o">=</span><span class="p">(</span>
+        <span class="n">SubmenuItem</span><span class="p">(</span><span class="s2">"The Zen of Python"</span><span class="p">,</span> <span class="n">submenu</span><span class="o">=</span><span class="n">menu_zen</span><span class="p">),</span>
+        <span class="n">SubmenuItem</span><span class="p">(</span><span class="s2">"Python Contributors"</span><span class="p">,</span> <span class="n">submenu</span><span class="o">=</span><span class="n">menu_users</span><span class="p">),</span>
+        <span class="n">FunctionItem</span><span class="p">(</span><span class="s2">"Libraries"</span><span class="p">,</span> <span class="n">show</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="n">libraries</span><span class="p">}),</span>
+        <span class="n">FunctionItem</span><span class="p">(</span><span class="s2">"Prototools version"</span><span class="p">,</span> <span class="n">show</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="n">version</span><span class="p">}),</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">menu</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="conclusion">
+<h2>Conclusion<a class="headerlink" href="#conclusion" title="Link to this heading">¶</a></h2>
+<p>You built a multi-level terminal explorer with <code class="docutils literal notranslate"><span class="pre">prototools</span></code>:</p>
+<ul class="simple">
+<li><p><strong>Colors:</strong> Styled titles and highlights with <code class="docutils literal notranslate"><span class="pre">cyan</span></code>, <code class="docutils literal notranslate"><span class="pre">green</span></code>,
+<code class="docutils literal notranslate"><span class="pre">magenta</span></code>, and <code class="docutils literal notranslate"><span class="pre">yellow</span></code>.</p></li>
+<li><p><strong>Containers:</strong> Framed output with <code class="docutils literal notranslate"><span class="pre">Box</span></code> and <code class="docutils literal notranslate"><span class="pre">OrnateBox</span></code> via
+<code class="docutils literal notranslate"><span class="pre">.to_str()</span></code>.</p></li>
+<li><p><strong>Navigation:</strong> Linked submenus via <code class="docutils literal notranslate"><span class="pre">SubmenuItem</span></code> and bound callbacks via
+<code class="docutils literal notranslate"><span class="pre">FunctionItem</span></code>.</p></li>
+<li><p><strong>Arguments:</strong> Passed arguments to handlers using tuple args and <code class="docutils literal notranslate"><span class="pre">kwargs</span></code>.</p></li>
+</ul>
+</section>
+<section id="glossary">
+<h2>Glossary<a class="headerlink" href="#glossary" title="Link to this heading">¶</a></h2>
+<dl class="simple glossary">
+<dt id="term-Box"><code class="docutils literal notranslate"><span class="pre">Box</span></code><a class="headerlink" href="#term-Box" title="Link to this term">¶</a></dt><dd><p>Component from <code class="docutils literal notranslate"><span class="pre">prototools.components</span></code> that formats text inside a
+standard box and converts it to a string with <code class="docutils literal notranslate"><span class="pre">.to_str()</span></code>.</p>
+</dd>
+<dt id="term-FunctionItem"><code class="docutils literal notranslate"><span class="pre">FunctionItem</span></code><a class="headerlink" href="#term-FunctionItem" title="Link to this term">¶</a></dt><dd><p>Menu item from <code class="docutils literal notranslate"><span class="pre">prototools.menu</span></code> that binds a callable function along
+with optional positional or keyword arguments.</p>
+</dd>
+<dt id="term-OrnateBox"><code class="docutils literal notranslate"><span class="pre">OrnateBox</span></code><a class="headerlink" href="#term-OrnateBox" title="Link to this term">¶</a></dt><dd><p>Decorative box component from <code class="docutils literal notranslate"><span class="pre">prototools.components</span></code> suited for
+highlighting blocks of text such as quotes or prose.</p>
+</dd>
+<dt id="term-SubmenuItem"><code class="docutils literal notranslate"><span class="pre">SubmenuItem</span></code><a class="headerlink" href="#term-SubmenuItem" title="Link to this term">¶</a></dt><dd><p>Menu item from <code class="docutils literal notranslate"><span class="pre">prototools.menu</span></code> that opens a nested <code class="docutils literal notranslate"><span class="pre">Menu</span></code> instance
+when selected.</p>
+</dd>
+</dl>
+</section>
+<section id="next-steps">
+<h2>Next Steps<a class="headerlink" href="#next-steps" title="Link to this heading">¶</a></h2>
+<p>Try extending the explorer with these enhancements:</p>
+<ul class="simple">
+<li><p><strong>Add a search or filter option:</strong> Add a <code class="docutils literal notranslate"><span class="pre">FunctionItem</span></code> that filters
+<code class="docutils literal notranslate"><span class="pre">libraries</span></code> or <code class="docutils literal notranslate"><span class="pre">contributors</span></code> by a user-entered keyword.</p></li>
+<li><p><strong>Keep version dynamic:</strong> Read the installed package version dynamically
+instead of hardcoding <code class="docutils literal notranslate"><span class="pre">&quot;Current</span> <span class="pre">version:</span> <span class="pre">0.1.6&quot;</span></code>.</p></li>
+<li><p><strong>Organize data into modules:</strong> Move <code class="docutils literal notranslate"><span class="pre">contributors</span></code>, <code class="docutils literal notranslate"><span class="pre">libraries</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">text</span></code> into a separate data module as your application grows.</p></li>
+</ul>
+</section>
+<section id="related-documentation">
+<h2>Related Documentation<a class="headerlink" href="#related-documentation" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><span class="xref std std-doc">../getting_started</span> - Get up and running with <code class="docutils literal notranslate"><span class="pre">prototools</span></code> basics and installation.</p></li>
+<li><p><a class="reference internal" href="../modules.html"><span class="doc">prototools</span></a> - Browse the modules and API reference for <code class="docutils literal notranslate"><span class="pre">prototools</span></code>.</p></li>
+<li><p><span class="xref std std-doc">../examples</span> - Explore additional <code class="docutils literal notranslate"><span class="pre">prototools</span></code> usage examples.</p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="building_a_math_solver.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Building a Math Solver CLI</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="building_a_temperature_converter.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Building a Temperature Converter</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2021 - 2026, leugimkm
+            </div>
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Building an Interactive Explorer</a><ul>
+<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li><a class="reference internal" href="#project-setup">Project Setup</a></li>
+<li><a class="reference internal" href="#defining-data-and-styled-lists">Defining Data and Styled Lists</a></li>
+<li><a class="reference internal" href="#defining-display-handlers">Defining Display Handlers</a></li>
+<li><a class="reference internal" href="#building-submenus-and-the-main-menu">Building Submenus and the Main Menu</a></li>
+<li><a class="reference internal" href="#running-the-application">Running the Application</a></li>
+<li><a class="reference internal" href="#conclusion">Conclusion</a></li>
+<li><a class="reference internal" href="#glossary">Glossary</a></li>
+<li><a class="reference internal" href="#next-steps">Next Steps</a></li>
+<li><a class="reference internal" href="#related-documentation">Related Documentation</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=e138f592"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    </body>
+</html>

@@ -3,11 +3,11 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="prototools" href="../modules.html"><link rel="prev" title="Tutorials" href="index.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Building an Interactive Calculator" href="building_an_interactive_calculator.html"><link rel="prev" title="Tutorials" href="index.html">
         <link rel="prefetch" href="../_static/logo.png" as="image">
 
     <link rel="shortcut icon" href="../_static/icono.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Building Your First Console App with Prototools - ProtoTools 0.1.32.9 documentation</title>
+        <title>Building Your First Console App with Prototools - ProtoTools 0.1.33 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">ProtoTools 0.1.32.9 documentation</div></a>
+      <a href="../index.html"><div class="brand">ProtoTools 0.1.33 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,19 +194,28 @@
   <input type="hidden" name="area" value="default">
 </form>
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
-  <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+  <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
 <li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Building Your First Console App with Prototools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building_an_interactive_calculator.html">Building an Interactive Calculator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building_a_temperature_converter.html">Building a Temperature Converter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building_an_interactive_explorer.html">Building an Interactive Explorer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building_a_math_solver.html">Building a Math Solver CLI</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/index.html">Guides</a><input aria-label="Toggle navigation of Guides" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/recipes.html">Quick Start Recipes</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../modules.html">prototools</a><input aria-label="Toggle navigation of prototools" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../prototools.html">prototools package</a><input aria-label="Toggle navigation of prototools package" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules.html">prototools</a><input aria-label="Toggle navigation of prototools" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../prototools.html">prototools package</a><input aria-label="Toggle navigation of prototools package" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../prototools.colors.html">prototools.colors package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../prototools.components.html">prototools.components package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../prototools.core.html">prototools.core package</a></li>
@@ -223,9 +232,18 @@
 </ul>
 </li>
 </ul>
+<p class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../explanation/index.html">Explanation</a><input aria-label="Toggle navigation of Explanation" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/architecture_and_design.html">Architecture and Design</a></li>
+</ul>
+</li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">About</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../about/license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/code_of_conduct.html">Code of Conduct</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Project Links</span></p>
 <ul>
@@ -267,7 +285,18 @@
         <article role="main" id="furo-main-content">
           <section id="building-your-first-console-app-with-prototools">
 <span id="building-console-app"></span><h1>Building Your First Console App with Prototools<a class="headerlink" href="#building-your-first-console-app-with-prototools" title="Link to this heading">¶</a></h1>
-<p>In this tutorial, you will learn how to build a clean, interactive console utility using <code class="docutils literal notranslate"><span class="pre">prototools</span></code>. By the end of this guide, you will know how to format text with colors, clear the screen, manage terminal dimensions, and process data streams efficiently.</p>
+<p>In this tutorial, you will learn how to build a clean, interactive console
+utility using <code class="docutils literal notranslate"><span class="pre">prototools</span></code>.</p>
+<div class="admonition-what-you-will-learn admonition">
+<p class="admonition-title">What You Will Learn</p>
+<p>By the end of this guide, you will be able to:</p>
+<ul class="simple">
+<li><p>Style and colorize terminal output.</p></li>
+<li><p>Clear and reset the terminal screen.</p></li>
+<li><p>Detect and manage terminal dimensions.</p></li>
+<li><p>Process data streams efficiently.</p></li>
+</ul>
+</div>
 <section id="prerequisites">
 <h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
 <p>Ensure you have <code class="docutils literal notranslate"><span class="pre">prototools</span></code> installed in your project’s virtual environment:</p>
@@ -275,17 +304,17 @@
 </pre></div>
 </div>
 </section>
-<section id="step-1-setting-up-the-environment">
-<h2>Step 1: Setting up the Environment<a class="headerlink" href="#step-1-setting-up-the-environment" title="Link to this heading">¶</a></h2>
-<p>Create a new script named <code class="docutils literal notranslate"><span class="pre">app.py</span></code> and import the necessary modules from <code class="docutils literal notranslate"><span class="pre">prototools</span></code>:</p>
+<section id="project-setup">
+<h2>Project Setup<a class="headerlink" href="#project-setup" title="Link to this heading">¶</a></h2>
+<p>Create a file named <code class="docutils literal notranslate"><span class="pre">app.py</span></code> and import the necessary modules from <code class="docutils literal notranslate"><span class="pre">prototools</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prototools.colorize</span><span class="w"> </span><span class="kn">import</span> <span class="n">red</span><span class="p">,</span> <span class="n">green</span><span class="p">,</span> <span class="n">blue</span><span class="p">,</span> <span class="n">bold</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">prototools.utils.terminal</span><span class="w"> </span><span class="kn">import</span> <span class="n">clear_screen</span><span class="p">,</span> <span class="n">hide_cursor</span><span class="p">,</span> <span class="n">show_cursor</span><span class="p">,</span> <span class="n">terminal_size</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">prototools.utils.iterables</span><span class="w"> </span><span class="kn">import</span> <span class="n">chunker</span>
 </pre></div>
 </div>
 </section>
-<section id="step-2-preparing-the-console-interface">
-<h2>Step 2: Preparing the Console Interface<a class="headerlink" href="#step-2-preparing-the-console-interface" title="Link to this heading">¶</a></h2>
+<section id="preparing-the-console-interface">
+<h2>Preparing the Console Interface<a class="headerlink" href="#preparing-the-console-interface" title="Link to this heading">¶</a></h2>
 <p>Let’s clean the screen and hide the flashing cursor to give our console application a professional, full-screen look:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">clear_screen</span><span class="p">()</span>
@@ -296,8 +325,8 @@
 </pre></div>
 </div>
 </section>
-<section id="step-3-processing-data-with-iterables">
-<h2>Step 3: Processing Data with Iterables<a class="headerlink" href="#step-3-processing-data-with-iterables" title="Link to this heading">¶</a></h2>
+<section id="processing-data-with-iterables">
+<h2>Processing Data with Iterables<a class="headerlink" href="#processing-data-with-iterables" title="Link to this heading">¶</a></h2>
 <p>Imagine you have a large list of items (e.g., database records or files) and you want to display them in paginated chunks of 3 items per screen:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">items</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>  <span class="c1"># [1, 2, 3, 4, 5, 6, 7, 8, 9]</span>
 
@@ -307,10 +336,42 @@
 </pre></div>
 </div>
 </section>
-<section id="step-4-safe-cleanup">
-<h2>Step 4: Safe Cleanup<a class="headerlink" href="#step-4-safe-cleanup" title="Link to this heading">¶</a></h2>
+<section id="safe-cleanup">
+<h2>Safe Cleanup<a class="headerlink" href="#safe-cleanup" title="Link to this heading">¶</a></h2>
 <p>Always ensure you restore the system cursor back when your application exits, preventing the terminal from breaking for the user:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">main</span><span class="p">()</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">show_cursor</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">red</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Exited safely."</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Your complete script should match <code class="docutils literal notranslate"><span class="pre">examples/tutorials/console_app.py</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prototools.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">blue</span><span class="p">,</span> <span class="n">green</span><span class="p">,</span> <span class="n">red</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prototools.utils</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">chunker</span><span class="p">,</span>
+    <span class="n">clear_screen</span><span class="p">,</span>
+    <span class="n">hide_cursor</span><span class="p">,</span>
+    <span class="n">show_cursor</span><span class="p">,</span>
+    <span class="n">terminal_size</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">clear_screen</span><span class="p">()</span>
+    <span class="n">hide_cursor</span><span class="p">()</span>
+
+    <span class="n">width</span> <span class="o">=</span> <span class="n">terminal_size</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">green</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Terminal width detected: </span><span class="si">{</span><span class="n">width</span><span class="si">}</span><span class="s2"> columns"</span><span class="p">))</span>
+
+    <span class="n">items</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">blue</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Processing items in chunks:"</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">chunker</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"-&gt; Batch: </span><span class="si">{</span><span class="n">chunk</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">main</span><span class="p">()</span>
     <span class="k">finally</span><span class="p">:</span>
@@ -336,12 +397,12 @@
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../modules.html">
+          <a class="next-page" href="building_an_interactive_calculator.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">prototools</div>
+                <div class="title">Building an Interactive Calculator</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -384,10 +445,10 @@
             <ul>
 <li><a class="reference internal" href="#">Building Your First Console App with Prototools</a><ul>
 <li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
-<li><a class="reference internal" href="#step-1-setting-up-the-environment">Step 1: Setting up the Environment</a></li>
-<li><a class="reference internal" href="#step-2-preparing-the-console-interface">Step 2: Preparing the Console Interface</a></li>
-<li><a class="reference internal" href="#step-3-processing-data-with-iterables">Step 3: Processing Data with Iterables</a></li>
-<li><a class="reference internal" href="#step-4-safe-cleanup">Step 4: Safe Cleanup</a></li>
+<li><a class="reference internal" href="#project-setup">Project Setup</a></li>
+<li><a class="reference internal" href="#preparing-the-console-interface">Preparing the Console Interface</a></li>
+<li><a class="reference internal" href="#processing-data-with-iterables">Processing Data with Iterables</a></li>
+<li><a class="reference internal" href="#safe-cleanup">Safe Cleanup</a></li>
 <li><a class="reference internal" href="#summary">Summary</a></li>
 </ul>
 </li>
@@ -400,7 +461,7 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=cab248f5"></script>
+</div><script src="../_static/documentation_options.js?v=e138f592"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
