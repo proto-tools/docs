@@ -201,6 +201,8 @@
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Building a Temperature Converter</a></li>
 <li class="toctree-l2"><a class="reference internal" href="building_a_math_solver.html">Building a Math Solver CLI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="building_an_interactive_explorer.html">Building an Interactive Explorer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building_a_receipt_generator.html">Building an Receipt Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building_a_terminal_jukebox.html">Building a Terminal Jukebox</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../guides/index.html">Guides</a><input aria-label="Toggle navigation of Guides" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -208,25 +210,32 @@
 <li class="toctree-l3"><a class="reference internal" href="../guides/recipes/inputs.html">Validated Inputs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../guides/recipes/colors.html">Colors and Styling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../guides/recipes/components.html">Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../guides/recipes/menu.html">Menu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../guides/recipes/matrix.html">Matrix Transformations</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../guides/how-tos/index.html">How To’s</a><input aria-label="Toggle navigation of How To’s" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../guides/how-tos/working_with_matrices.html">Working with Matrices</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../explanation/index.html">Explanation</a><input aria-label="Toggle navigation of Explanation" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../explanation/index.html">Explanation</a><input aria-label="Toggle navigation of Explanation" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../explanation/architecture_and_design.html">Architecture and Design</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../modules.html">prototools</a><input aria-label="Toggle navigation of prototools" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../prototools.html">prototools package</a><input aria-label="Toggle navigation of prototools package" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules.html">prototools</a><input aria-label="Toggle navigation of prototools" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../prototools.html">prototools package</a><input aria-label="Toggle navigation of prototools package" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../prototools.colors.html">prototools.colors package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../prototools.components.html">prototools.components package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../prototools.core.html">prototools.core package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../prototools.databases.html">prototools.databases package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../prototools.inputs.html">prototools.inputs package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../prototools.keyboard.html">prototools.keyboard package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../prototools.matrix.html">prototools.matrix package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../prototools.menu.html">prototools.menu package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../prototools.models.html">prototools.models package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../prototools.tui.html">prototools.tui package</a></li>
@@ -280,54 +289,65 @@
 <span id="id1"></span><h1>Building a Temperature Converter<a class="headerlink" href="#building-a-temperature-converter" title="Link to this heading">¶</a></h1>
 <p>In this tutorial, you will build an interactive command-line temperature
 converter using <code class="docutils literal notranslate"><span class="pre">Menu</span></code> from <code class="docutils literal notranslate"><span class="pre">prototools</span></code>.</p>
-<p>This example shows how to customize menu appearance (title, prologue, epilogue,
-footer, colors, and border style) and wire conversion functions to menu
-actions.</p>
+<p>This example demonstrates how to combine typed numeric input, reusable conversion
+functions, callable menu actions, and menu customization to create a practical
+terminal application.</p>
 <div class="admonition-what-you-will-learn admonition">
 <p class="admonition-title">What You Will Learn</p>
 <p>By the end of this tutorial, you will be able to:</p>
 <ul class="simple">
-<li><p>Configure <code class="docutils literal notranslate"><span class="pre">Menu</span></code> options such as <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">prologue</span></code>, <code class="docutils literal notranslate"><span class="pre">epilogue</span></code>,
-<code class="docutils literal notranslate"><span class="pre">footer</span></code>, <code class="docutils literal notranslate"><span class="pre">color</span></code>, <code class="docutils literal notranslate"><span class="pre">color_select</span></code>, and <code class="docutils literal notranslate"><span class="pre">border</span></code>.</p></li>
-<li><p>Pass menu <code class="docutils literal notranslate"><span class="pre">items</span></code> directly during <code class="docutils literal notranslate"><span class="pre">Menu</span></code> initialization.</p></li>
-<li><p>Convert temperatures between Fahrenheit and Celsius with helper functions.</p></li>
-<li><p>Defer actions with <code class="docutils literal notranslate"><span class="pre">lambda</span></code> and start the interactive loop with
-<code class="docutils literal notranslate"><span class="pre">menu.run()</span></code>.</p></li>
+<li><p>Collect and validate floating-point values using <code class="docutils literal notranslate"><span class="pre">float_input</span></code>.</p></li>
+<li><p>Define reusable temperature conversion functions.</p></li>
+<li><p>Use Callable to annotate functions passed as arguments.</p></li>
+<li><p>Configure menu appearance with titles, colors, borders, and messages.</p></li>
+<li><p>Register menu actions using functions, lambda, and positional arguments.</p></li>
+<li><p>Start an interactive application with <code class="docutils literal notranslate"><span class="pre">menu.run()</span></code>.</p></li>
 </ul>
 </div>
 <section id="setup">
 <h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">¶</a></h2>
-<p>Create a file named <code class="docutils literal notranslate"><span class="pre">temperature_converter.py</span></code> and import <code class="docutils literal notranslate"><span class="pre">Menu</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prototools.menu</span><span class="w"> </span><span class="kn">import</span> <span class="n">Menu</span>
+<p>Create <code class="docutils literal notranslate"><span class="pre">temperature_converter.py</span></code> and import the required modules:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">prototools.inputs</span><span class="w"> </span><span class="kn">import</span> <span class="n">float_input</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prototools.menu</span><span class="w"> </span><span class="kn">import</span> <span class="n">Menu</span>
 </pre></div>
 </div>
 </section>
 <section id="collecting-user-input">
 <h2>Collecting User Input<a class="headerlink" href="#collecting-user-input" title="Link to this heading">¶</a></h2>
-<p>Define <code class="docutils literal notranslate"><span class="pre">get_user_input</span></code> to prompt the user, convert the entry to <code class="docutils literal notranslate"><span class="pre">float</span></code>,
-apply the selected conversion function, and print the result:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_user_input</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">function</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">function</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="n">message</span><span class="p">))))</span>
+<p>Define <code class="docutils literal notranslate"><span class="pre">get_user_input</span></code> to prompt the user for a temperature, apply a
+conversion function, and display the result.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">float_input</span></code> instead of Python’s built-in <code class="docutils literal notranslate"><span class="pre">input()</span></code> to collect a
+floating-point value:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_user_input</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">function</span><span class="p">(</span><span class="n">float_input</span><span class="p">(</span><span class="n">message</span><span class="p">)))</span>
 </pre></div>
 </div>
 </section>
 <section id="defining-conversion-functions">
 <h2>Defining Conversion Functions<a class="headerlink" href="#defining-conversion-functions" title="Link to this heading">¶</a></h2>
-<p>Define the temperature conversion formulas as standalone functions:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fahrenheit_to_celsius</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<p>Create two independent functions to handle the temperature conversions.</p>
+<p>Each function receives a numeric value and returns the converted temperature:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fahrenheit_to_celsius</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">value</span> <span class="o">-</span> <span class="mi">32</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">5</span> <span class="o">/</span> <span class="mi">9</span><span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">celsius_to_fahrenheit</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">celsius_to_fahrenheit</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">value</span> <span class="o">*</span> <span class="mi">9</span> <span class="o">/</span> <span class="mi">5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">32</span>
 </pre></div>
 </div>
+<p>Keeping conversion logic separate from user interaction makes these functions
+easy to reuse in other parts of the application.</p>
 </section>
 <section id="building-the-interactive-menu">
 <h2>Building the Interactive Menu<a class="headerlink" href="#building-the-interactive-menu" title="Link to this heading">¶</a></h2>
-<p>Instantiate <code class="docutils literal notranslate"><span class="pre">Menu</span></code> with visual customization arguments and pass the action
-tuples in <code class="docutils literal notranslate"><span class="pre">items</span></code>, then start the event loop with <code class="docutils literal notranslate"><span class="pre">menu.run()</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<p>Create a <code class="docutils literal notranslate"><span class="pre">Menu</span></code> instance and customize its appearance using the available
+configuration options.</p>
+<p>Menu actions can be registered directly through the <code class="docutils literal notranslate"><span class="pre">items</span></code> argument.
+Each item associates a label with a callable that executes when the option is
+selected.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="hll">    <span class="n">menu</span> <span class="o">=</span> <span class="n">Menu</span><span class="p">(</span>
 </span><span class="hll">        <span class="n">title</span><span class="o">=</span><span class="s2">"Temperature Converter"</span><span class="p">,</span>
 </span><span class="hll">        <span class="n">prologue</span><span class="o">=</span><span class="s2">"Converter"</span><span class="p">,</span>
@@ -359,30 +379,33 @@ tuples in <code class="docutils literal notranslate"><span class="pre">items</sp
 <section id="source-code">
 <h2>Source Code<a class="headerlink" href="#source-code" title="Link to this heading">¶</a></h2>
 <p>Your complete script should match <code class="docutils literal notranslate"><span class="pre">examples/tutorials/converter.py</span></code>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prototools.menu</span><span class="w"> </span><span class="kn">import</span> <span class="n">Menu</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">prototools.inputs</span><span class="w"> </span><span class="kn">import</span> <span class="n">float_input</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prototools.menu</span><span class="w"> </span><span class="kn">import</span> <span class="n">Menu</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">get_user_input</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">function</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">function</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="n">message</span><span class="p">))))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_user_input</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">function</span><span class="p">(</span><span class="n">float_input</span><span class="p">(</span><span class="n">message</span><span class="p">)))</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">fahrenheit_to_celsius</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fahrenheit_to_celsius</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">value</span> <span class="o">-</span> <span class="mi">32</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">5</span> <span class="o">/</span> <span class="mi">9</span><span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">celsius_to_fahrenheit</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">celsius_to_fahrenheit</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">value</span> <span class="o">*</span> <span class="mi">9</span> <span class="o">/</span> <span class="mi">5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">32</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">menu</span> <span class="o">=</span> <span class="n">Menu</span><span class="p">(</span>
         <span class="n">title</span><span class="o">=</span><span class="s2">"Temperature Converter"</span><span class="p">,</span>
-        <span class="n">prologue</span><span class="o">=</span><span class="s2">"Converter"</span><span class="p">,</span>
+        <span class="n">prologue</span><span class="o">=</span><span class="s2">"Select a conversion option below:"</span><span class="p">,</span>
         <span class="n">color</span><span class="o">=</span><span class="s2">"yellow"</span><span class="p">,</span>
         <span class="n">color_select</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span>
         <span class="n">border</span><span class="o">=</span><span class="s2">"double"</span><span class="p">,</span>
-        <span class="n">epilogue</span><span class="o">=</span><span class="s2">"Sample text"</span><span class="p">,</span>
-        <span class="n">footer</span><span class="o">=</span><span class="s2">"2026"</span><span class="p">,</span>
+        <span class="n">epilogue</span><span class="o">=</span><span class="s2">"Use arrow keys to navigate and Enter to select."</span><span class="p">,</span>
+        <span class="n">footer</span><span class="o">=</span><span class="s2">"Powered by ProtoTools"</span><span class="p">,</span>
         <span class="n">items</span><span class="o">=</span><span class="p">(</span>
             <span class="p">(</span>
                 <span class="s2">"Fahrenheit to Celsius"</span><span class="p">,</span>
@@ -393,10 +416,14 @@ tuples in <code class="docutils literal notranslate"><span class="pre">items</sp
                 <span class="k">lambda</span><span class="p">:</span> <span class="n">get_user_input</span><span class="p">(</span><span class="s2">"Temperature (°C): "</span><span class="p">,</span> <span class="n">celsius_to_fahrenheit</span><span class="p">),</span>
             <span class="p">),</span>
             <span class="p">(</span>
-                <span class="s2">"°C to °F (with custom message)"</span><span class="p">,</span>
-                <span class="k">lambda</span><span class="p">:</span> <span class="n">get_user_input</span><span class="p">(</span><span class="s2">"&gt; "</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">celsius_to_fahrenheit</span><span class="p">(</span><span class="n">x</span><span class="p">))),</span>
+                <span class="s2">"°C to °F (custom prompt)"</span><span class="p">,</span>
+                <span class="k">lambda</span><span class="p">:</span> <span class="n">get_user_input</span><span class="p">(</span><span class="s2">"&gt; "</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">celsius_to_fahrenheit</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span>
             <span class="p">),</span>
-            <span class="p">(</span><span class="s2">"°C to °F (with fixed value 2)"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">celsius_to_fahrenheit</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,)),</span>
+            <span class="p">(</span>
+                <span class="s2">"°C to °F (quick test with 2.0 °C)"</span><span class="p">,</span>
+                <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">celsius_to_fahrenheit</span><span class="p">(</span><span class="n">x</span><span class="p">),</span>
+                <span class="p">(</span><span class="mf">2.0</span><span class="p">,),</span>
+            <span class="p">),</span>
         <span class="p">),</span>
     <span class="p">)</span>
     <span class="n">menu</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
@@ -411,11 +438,13 @@ tuples in <code class="docutils literal notranslate"><span class="pre">items</sp
 <h2>Conclusion<a class="headerlink" href="#conclusion" title="Link to this heading">¶</a></h2>
 <p>You built a customized terminal menu for temperature conversion:</p>
 <ul class="simple">
-<li><p><strong>Menu Styling:</strong> Configured <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">prologue</span></code>, <code class="docutils literal notranslate"><span class="pre">epilogue</span></code>, <code class="docutils literal notranslate"><span class="pre">footer</span></code>,
-<code class="docutils literal notranslate"><span class="pre">color</span></code>, <code class="docutils literal notranslate"><span class="pre">color_select</span></code>, and <code class="docutils literal notranslate"><span class="pre">border</span></code>.</p></li>
-<li><p><strong>Actions:</strong> Connected conversion callbacks to menu options via <code class="docutils literal notranslate"><span class="pre">items</span></code>.</p></li>
+<li><p><strong>Inputs:</strong> float_input collects floating-point values from the user.</p></li>
 <li><p><strong>Conversions:</strong> Implemented Fahrenheit and Celsius formulas in reusable
 functions.</p></li>
+<li><p><strong>Menu Styling:</strong> Configured <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">prologue</span></code>, <code class="docutils literal notranslate"><span class="pre">epilogue</span></code>, <code class="docutils literal notranslate"><span class="pre">footer</span></code>,
+<code class="docutils literal notranslate"><span class="pre">color</span></code>, <code class="docutils literal notranslate"><span class="pre">color_select</span></code>, and <code class="docutils literal notranslate"><span class="pre">border</span></code>.</p></li>
+<li><p><strong>Menu Actions:</strong> Register callbacks using lambda and pass positional
+arguments to menu functions.</p></li>
 <li><p><strong>Execution:</strong> Started the interactive loop with <code class="docutils literal notranslate"><span class="pre">menu.run()</span></code>.</p></li>
 </ul>
 </section>
@@ -429,6 +458,8 @@ functions.</p></li>
 so invalid entries show a friendly message instead of crashing.</p></li>
 <li><p><strong>Standardize output formatting:</strong> Use <code class="docutils literal notranslate"><span class="pre">textbox</span></code> from <code class="docutils literal notranslate"><span class="pre">prototools.utils</span></code>
 to frame converted temperature outputs consistently.</p></li>
+<li><p><strong>Add conversion history:</strong> Keep track of previous conversions and display
+them when requested.</p></li>
 </ul>
 </section>
 </section>
@@ -473,12 +504,10 @@ to frame converted temperature outputs consistently.</p></li>
                 </svg>
             </a>
               <a class="muted-link " href="https://pypi.org/project/prototools/" aria-label="PyPI">
-        <svg xmlns="http://www.w3.org/2000/svg"
-             viewBox="0 0 24 24"
-             fill="currentColor">
-            <path d="M23.922 13.58v3.912L20.55 18.72l-.078.055.052.037 3.45-1.256.026-.036v-3.997l-.053-.036-.025.092z M23.621 5.618l-3.04 1.107v3.912l3.339-1.215V5.509zM23.92 13.457V9.544l-3.336 1.215v3.913zM20.47 14.71V10.8L17.17 12v3.913zM17.034 19.996v-3.912l-3.313 1.206v3.912zM17.17 16.057v3.868l3.314-1.206V14.85l-3.314 1.206zm2.093 1.882c-.367.134-.663-.074-.663-.463s.296-.814.663-.947c.365-.133.662.075.662.464s-.297.814-.662.946z M13.225 9.315l.365-.132-3.285-1.197-3.323 1.21.102.037 3.184 1.16zM20.507 10.664V6.751L17.17 7.965v3.913zM17.058 11.918V8.005l-3.302 1.202v3.912zM13.643 9.246l-3.336 1.215v3.913l3.336-1.215zM6.907 13.165l3.322 1.209v-3.913L6.907 9.252z M10.34 7.873l3.281 1.193V5.198l-3.28-1.193zM20.507 2.715L17.19 3.922v3.913l3.317-1.207zM16.95 3.903L13.724 2.73l-3.269 1.19 3.225 1.174zM15.365 4.606l-1.624.592v3.868l3.317-1.207V3.991l-1.693.615zm-.391 2.778c-.367.134-.662-.074-.662-.464s.295-.813.662-.946c.366-.133.663.075.663.464s-.297.813-.663.946z M10.229 18.41v-3.914l-3.322-1.209V17.2zM13.678 17.182v-3.913l-3.371 1.227v3.913zM13.756 17.154l3.3-1.2V12.04l-3.3 1.2zM13.678 21.217l-3.371 1.227v-3.912h-.078v3.912l-3.322-1.209v-3.913l-.053-.058-.025-.06-3.336-1.21v-3.948l.034.013 3.287 1.196.015-.078-3.261-1.187 3.26-1.187v-.109L3.876 9.62l-.307-.112 3.26-1.188v.877l.079-.055V6.769l3.257 1.185.058-.061L7.084 6.75l-.102-.037 3.24-1.179v-.083L6.854 6.677v.018l-.025.018v1.523L3.44 9.47v.02l-.025.017v4.007l-3.39 1.233v.019L0 14.784v3.995l.025.037 3.4 1.237.008-.006.007.01 3.4 1.238.008-.006.006.01 3.4 1.237.014-.009.012.01 3.45-1.256.026-.037-.078-.027zM3.493 9.563l3.257 1.185-3.257 1.187V9.562zM3.4 19.96l-3.322-1.208v-3.913l3.322 1.209v3.912zm.015-3.99L.335 14.85l-.182-.066 3.262-1.187v2.374zm3.399 5.231l-3.321-1.209v-3.912l3.321 1.209v3.912zM23.791 5.434l-3.21-1.17v2.338zM20.387 2.643l-3.24-1.18-3.27 1.19 3.247 1.182z"/>
-        </svg>
-    </a>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.922 13.58v3.912L20.55 18.72l-.078.055.052.037 3.45-1.256.026-.036v-3.997l-.053-.036-.025.092z M23.621 5.618l-3.04 1.107v3.912l3.339-1.215V5.509zM23.92 13.457V9.544l-3.336 1.215v3.913zM20.47 14.71V10.8L17.17 12v3.913zM17.034 19.996v-3.912l-3.313 1.206v3.912zM17.17 16.057v3.868l3.314-1.206V14.85l-3.314 1.206zm2.093 1.882c-.367.134-.663-.074-.663-.463s.296-.814.663-.947c.365-.133.662.075.662.464s-.297.814-.662.946z M13.225 9.315l.365-.132-3.285-1.197-3.323 1.21.102.037 3.184 1.16zM20.507 10.664V6.751L17.17 7.965v3.913zM17.058 11.918V8.005l-3.302 1.202v3.912zM13.643 9.246l-3.336 1.215v3.913l3.336-1.215zM6.907 13.165l3.322 1.209v-3.913L6.907 9.252z M10.34 7.873l3.281 1.193V5.198l-3.28-1.193zM20.507 2.715L17.19 3.922v3.913l3.317-1.207zM16.95 3.903L13.724 2.73l-3.269 1.19 3.225 1.174zM15.365 4.606l-1.624.592v3.868l3.317-1.207V3.991l-1.693.615zm-.391 2.778c-.367.134-.662-.074-.662-.464s.295-.813.662-.946c.366-.133.663.075.663.464s-.297.813-.663.946z M10.229 18.41v-3.914l-3.322-1.209V17.2zM13.678 17.182v-3.913l-3.371 1.227v3.913zM13.756 17.154l3.3-1.2V12.04l-3.3 1.2zM13.678 21.217l-3.371 1.227v-3.912h-.078v3.912l-3.322-1.209v-3.913l-.053-.058-.025-.06-3.336-1.21v-3.948l.034.013 3.287 1.196.015-.078-3.261-1.187 3.26-1.187v-.109L3.876 9.62l-.307-.112 3.26-1.188v.877l.079-.055V6.769l3.257 1.185.058-.061L7.084 6.75l-.102-.037 3.24-1.179v-.083L6.854 6.677v.018l-.025.018v1.523L3.44 9.47v.02l-.025.017v4.007l-3.39 1.233v.019L0 14.784v3.995l.025.037 3.4 1.237.008-.006.007.01 3.4 1.238.008-.006.006.01 3.4 1.237.014-.009.012.01 3.45-1.256.026-.037-.078-.027zM3.493 9.563l3.257 1.185-3.257 1.187V9.562zM3.4 19.96l-3.322-1.208v-3.913l3.322 1.209v3.912zm.015-3.99L.335 14.85l-.182-.066 3.262-1.187v2.374zm3.399 5.231l-3.321-1.209v-3.912l3.321 1.209v3.912zM23.791 5.434l-3.21-1.17v2.338zM20.387 2.643l-3.24-1.18-3.27 1.19 3.247 1.182z"/>
+                </svg>
+            </a>
               
             </div>
           </div>

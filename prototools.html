@@ -201,6 +201,8 @@
 <li class="toctree-l2"><a class="reference internal" href="tutorials/building_a_temperature_converter.html">Building a Temperature Converter</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tutorials/building_a_math_solver.html">Building a Math Solver CLI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tutorials/building_an_interactive_explorer.html">Building an Interactive Explorer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/building_a_receipt_generator.html">Building an Receipt Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/building_a_terminal_jukebox.html">Building a Terminal Jukebox</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="guides/index.html">Guides</a><input aria-label="Toggle navigation of Guides" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -208,25 +210,32 @@
 <li class="toctree-l3"><a class="reference internal" href="guides/recipes/inputs.html">Validated Inputs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="guides/recipes/colors.html">Colors and Styling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="guides/recipes/components.html">Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="guides/recipes/menu.html">Menu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="guides/recipes/matrix.html">Matrix Transformations</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="guides/how-tos/index.html">How To’s</a><input aria-label="Toggle navigation of How To’s" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="guides/how-tos/working_with_matrices.html">Working with Matrices</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="explanation/index.html">Explanation</a><input aria-label="Toggle navigation of Explanation" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="explanation/index.html">Explanation</a><input aria-label="Toggle navigation of Explanation" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="explanation/architecture_and_design.html">Architecture and Design</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul class="current">
-<li class="toctree-l1 current has-children"><a class="reference internal" href="modules.html">prototools</a><input aria-label="Toggle navigation of prototools" checked="" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
-<li class="toctree-l2 current has-children current-page"><a class="current reference internal" href="#">prototools package</a><input aria-label="Toggle navigation of prototools package" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="modules.html">prototools</a><input aria-label="Toggle navigation of prototools" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children current-page"><a class="current reference internal" href="#">prototools package</a><input aria-label="Toggle navigation of prototools package" checked="" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="prototools.colors.html">prototools.colors package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.components.html">prototools.components package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.core.html">prototools.core package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.databases.html">prototools.databases package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.inputs.html">prototools.inputs package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.keyboard.html">prototools.keyboard package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html">prototools.matrix package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.menu.html">prototools.menu package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.models.html">prototools.models package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.tui.html">prototools.tui package</a></li>
@@ -571,9 +580,6 @@
 <li class="toctree-l2"><a class="reference internal" href="prototools.core.html#submodules">Submodules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="prototools.core.html#module-prototools.core.constants">prototools.core.constants module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="prototools.core.html#module-prototools.core.decorators">prototools.core.decorators module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="prototools.core.html#prototools.core.decorators.AnyDecorator"><code class="docutils literal notranslate"><span class="pre">AnyDecorator</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="prototools.core.html#prototools.core.decorators.Decorator"><code class="docutils literal notranslate"><span class="pre">Decorator</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="prototools.core.html#prototools.core.decorators.FuncType"><code class="docutils literal notranslate"><span class="pre">FuncType</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.core.html#prototools.core.decorators.RetryableError"><code class="docutils literal notranslate"><span class="pre">RetryableError</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.core.html#prototools.core.decorators.banner"><code class="docutils literal notranslate"><span class="pre">banner()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.core.html#prototools.core.decorators.counter"><code class="docutils literal notranslate"><span class="pre">counter</span></code></a><ul>
@@ -673,8 +679,6 @@
 <li class="toctree-l1"><a class="reference internal" href="prototools.databases.html">prototools.databases package</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="prototools.databases.html#submodules">Submodules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="prototools.databases.html#module-prototools.databases.protodb">prototools.databases.protodb module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="prototools.databases.html#prototools.databases.protodb.DatabaseMode"><code class="docutils literal notranslate"><span class="pre">DatabaseMode</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="prototools.databases.html#prototools.databases.protodb.JSON"><code class="docutils literal notranslate"><span class="pre">JSON</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.databases.html#prototools.databases.protodb.ProtoDB"><code class="docutils literal notranslate"><span class="pre">ProtoDB</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="prototools.databases.html#prototools.databases.protodb.ProtoDB.absolute_path"><code class="docutils literal notranslate"><span class="pre">ProtoDB.absolute_path</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prototools.databases.html#prototools.databases.protodb.ProtoDB.append"><code class="docutils literal notranslate"><span class="pre">ProtoDB.append()</span></code></a></li>
@@ -701,11 +705,9 @@
 <li class="toctree-l4"><a class="reference internal" href="prototools.databases.html#prototools.databases.protodb.ProtoDB.values"><code class="docutils literal notranslate"><span class="pre">ProtoDB.values()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="prototools.databases.html#prototools.databases.protodb.RootType"><code class="docutils literal notranslate"><span class="pre">RootType</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="prototools.databases.html#module-prototools.databases.protosqlite">prototools.databases.protosqlite module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="prototools.databases.html#prototools.databases.protosqlite.Row"><code class="docutils literal notranslate"><span class="pre">Row</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.databases.html#prototools.databases.protosqlite.SQLiteDB"><code class="docutils literal notranslate"><span class="pre">SQLiteDB</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="prototools.databases.html#prototools.databases.protosqlite.SQLiteDB.close"><code class="docutils literal notranslate"><span class="pre">SQLiteDB.close()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prototools.databases.html#prototools.databases.protosqlite.SQLiteDB.commit"><code class="docutils literal notranslate"><span class="pre">SQLiteDB.commit()</span></code></a></li>
@@ -726,7 +728,6 @@
 <li class="toctree-l4"><a class="reference internal" href="prototools.databases.html#prototools.databases.protosqlite.SQLiteDB.update"><code class="docutils literal notranslate"><span class="pre">SQLiteDB.update()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="prototools.databases.html#prototools.databases.protosqlite.SQLiteValue"><code class="docutils literal notranslate"><span class="pre">SQLiteValue</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.databases.html#prototools.databases.protosqlite.to_csv"><code class="docutils literal notranslate"><span class="pre">to_csv()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.databases.html#prototools.databases.protosqlite.to_json"><code class="docutils literal notranslate"><span class="pre">to_json()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.databases.html#prototools.databases.protosqlite.to_txt"><code class="docutils literal notranslate"><span class="pre">to_txt()</span></code></a></li>
@@ -915,6 +916,8 @@
 <li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.base.Keyboard.SPECIAL_KEYS"><code class="docutils literal notranslate"><span class="pre">Keyboard.SPECIAL_KEYS</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.base.Keyboard.UP"><code class="docutils literal notranslate"><span class="pre">Keyboard.UP</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.base.Keyboard.action"><code class="docutils literal notranslate"><span class="pre">Keyboard.action()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.base.Keyboard.flush"><code class="docutils literal notranslate"><span class="pre">Keyboard.flush()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.base.Keyboard.ignore_input"><code class="docutils literal notranslate"><span class="pre">Keyboard.ignore_input()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.base.Keyboard.is_enter"><code class="docutils literal notranslate"><span class="pre">Keyboard.is_enter()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.base.Keyboard.is_escape"><code class="docutils literal notranslate"><span class="pre">Keyboard.is_escape()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.base.Keyboard.read"><code class="docutils literal notranslate"><span class="pre">Keyboard.read()</span></code></a></li>
@@ -968,6 +971,8 @@
 <li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.Keyboard.SPECIAL_KEYS"><code class="docutils literal notranslate"><span class="pre">Keyboard.SPECIAL_KEYS</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.Keyboard.UP"><code class="docutils literal notranslate"><span class="pre">Keyboard.UP</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.Keyboard.action"><code class="docutils literal notranslate"><span class="pre">Keyboard.action()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.Keyboard.flush"><code class="docutils literal notranslate"><span class="pre">Keyboard.flush()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.Keyboard.ignore_input"><code class="docutils literal notranslate"><span class="pre">Keyboard.ignore_input()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.Keyboard.is_enter"><code class="docutils literal notranslate"><span class="pre">Keyboard.is_enter()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.Keyboard.is_escape"><code class="docutils literal notranslate"><span class="pre">Keyboard.is_escape()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.Keyboard.read"><code class="docutils literal notranslate"><span class="pre">Keyboard.read()</span></code></a></li>
@@ -986,6 +991,59 @@
 <li class="toctree-l3"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.key_up"><code class="docutils literal notranslate"><span class="pre">key_up()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.move_arrow"><code class="docutils literal notranslate"><span class="pre">move_arrow()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.keyboard.html#prototools.keyboard.move_position"><code class="docutils literal notranslate"><span class="pre">move_position()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="prototools.matrix.html">prototools.matrix package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="prototools.matrix.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prototools.matrix.html#module-prototools.matrix.base">prototools.matrix.base module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.base.arange"><code class="docutils literal notranslate"><span class="pre">arange()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.base.matrix"><code class="docutils literal notranslate"><span class="pre">matrix()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.base.random"><code class="docutils literal notranslate"><span class="pre">random()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="prototools.matrix.html#module-prototools.matrix.display">prototools.matrix.display module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.display.show_matrix"><code class="docutils literal notranslate"><span class="pre">show_matrix()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="prototools.matrix.html#module-prototools.matrix.transforms">prototools.matrix.transforms module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transforms.anti_transpose"><code class="docutils literal notranslate"><span class="pre">anti_transpose()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transforms.flip_horizontal"><code class="docutils literal notranslate"><span class="pre">flip_horizontal()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transforms.flip_vertical"><code class="docutils literal notranslate"><span class="pre">flip_vertical()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transforms.roll_cols"><code class="docutils literal notranslate"><span class="pre">roll_cols()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transforms.roll_rows"><code class="docutils literal notranslate"><span class="pre">roll_rows()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transforms.rotate_180"><code class="docutils literal notranslate"><span class="pre">rotate_180()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transforms.rotate_90_ccw"><code class="docutils literal notranslate"><span class="pre">rotate_90_ccw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transforms.rotate_90_cw"><code class="docutils literal notranslate"><span class="pre">rotate_90_cw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transforms.spiral_order"><code class="docutils literal notranslate"><span class="pre">spiral_order()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transforms.to_column"><code class="docutils literal notranslate"><span class="pre">to_column()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transforms.to_row"><code class="docutils literal notranslate"><span class="pre">to_row()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transforms.to_spiral"><code class="docutils literal notranslate"><span class="pre">to_spiral()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transforms.to_spiral_ccw"><code class="docutils literal notranslate"><span class="pre">to_spiral_ccw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transforms.transpose"><code class="docutils literal notranslate"><span class="pre">transpose()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transforms.zigzag"><code class="docutils literal notranslate"><span class="pre">zigzag()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="prototools.matrix.html#module-prototools.matrix">Module contents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.anti_transpose"><code class="docutils literal notranslate"><span class="pre">anti_transpose()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.arange"><code class="docutils literal notranslate"><span class="pre">arange()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.flip_horizontal"><code class="docutils literal notranslate"><span class="pre">flip_horizontal()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.flip_vertical"><code class="docutils literal notranslate"><span class="pre">flip_vertical()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.matrix"><code class="docutils literal notranslate"><span class="pre">matrix()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.roll_cols"><code class="docutils literal notranslate"><span class="pre">roll_cols()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.roll_rows"><code class="docutils literal notranslate"><span class="pre">roll_rows()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.rotate_180"><code class="docutils literal notranslate"><span class="pre">rotate_180()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.rotate_90_ccw"><code class="docutils literal notranslate"><span class="pre">rotate_90_ccw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.rotate_90_cw"><code class="docutils literal notranslate"><span class="pre">rotate_90_cw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.show_matrix"><code class="docutils literal notranslate"><span class="pre">show_matrix()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.spiral_order"><code class="docutils literal notranslate"><span class="pre">spiral_order()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.to_column"><code class="docutils literal notranslate"><span class="pre">to_column()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.to_row"><code class="docutils literal notranslate"><span class="pre">to_row()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.to_spiral"><code class="docutils literal notranslate"><span class="pre">to_spiral()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.to_spiral_ccw"><code class="docutils literal notranslate"><span class="pre">to_spiral_ccw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.transpose"><code class="docutils literal notranslate"><span class="pre">transpose()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="prototools.matrix.html#prototools.matrix.zigzag"><code class="docutils literal notranslate"><span class="pre">zigzag()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1034,8 +1092,6 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="prototools.menu.html#module-prototools.menu.menu">prototools.menu.menu module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="prototools.menu.html#prototools.menu.menu.ColorSpec"><code class="docutils literal notranslate"><span class="pre">ColorSpec</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="prototools.menu.html#prototools.menu.menu.InsetsSpec"><code class="docutils literal notranslate"><span class="pre">InsetsSpec</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.menu.html#prototools.menu.menu.ItemSpec"><code class="docutils literal notranslate"><span class="pre">ItemSpec</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.menu.html#prototools.menu.menu.Menu"><code class="docutils literal notranslate"><span class="pre">Menu</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="prototools.menu.html#prototools.menu.menu.Menu.add_item"><code class="docutils literal notranslate"><span class="pre">Menu.add_item()</span></code></a></li>
@@ -1262,7 +1318,6 @@
 <li class="toctree-l4"><a class="reference internal" href="prototools.tui.html#prototools.tui.models.Circle.r"><code class="docutils literal notranslate"><span class="pre">Circle.r</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="prototools.tui.html#prototools.tui.models.Colorizer"><code class="docutils literal notranslate"><span class="pre">Colorizer</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.tui.html#prototools.tui.models.Figure"><code class="docutils literal notranslate"><span class="pre">Figure</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="prototools.tui.html#prototools.tui.models.Figure.change_color"><code class="docutils literal notranslate"><span class="pre">Figure.change_color()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="prototools.tui.html#prototools.tui.models.Figure.color"><code class="docutils literal notranslate"><span class="pre">Figure.color</span></code></a></li>
@@ -1376,7 +1431,6 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="prototools.utils.html#module-prototools.utils.files">prototools.utils.files module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.files.JSON"><code class="docutils literal notranslate"><span class="pre">JSON</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.files.get_data"><code class="docutils literal notranslate"><span class="pre">get_data()</span></code></a></li>
 </ul>
 </li>
@@ -1415,12 +1469,6 @@
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.loop.main_loop"><code class="docutils literal notranslate"><span class="pre">main_loop()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="prototools.utils.html#module-prototools.utils.matrix">prototools.utils.matrix module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.matrix.matrix"><code class="docutils literal notranslate"><span class="pre">matrix()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.matrix.random"><code class="docutils literal notranslate"><span class="pre">random()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.matrix.show_matrix"><code class="docutils literal notranslate"><span class="pre">show_matrix()</span></code></a></li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="prototools.utils.html#module-prototools.utils.mvc">prototools.utils.mvc module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.mvc.mvc_launcher"><code class="docutils literal notranslate"><span class="pre">mvc_launcher()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.mvc.mvc_setup"><code class="docutils literal notranslate"><span class="pre">mvc_setup()</span></code></a></li>
@@ -1454,7 +1502,6 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="prototools.utils.html#module-prototools.utils.text">prototools.utils.text module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.text.ColorSpec"><code class="docutils literal notranslate"><span class="pre">ColorSpec</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.text.panel"><code class="docutils literal notranslate"><span class="pre">panel()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.text.secret_message"><code class="docutils literal notranslate"><span class="pre">secret_message()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.text.text_align"><code class="docutils literal notranslate"><span class="pre">text_align()</span></code></a></li>
@@ -1496,7 +1543,6 @@
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.grouper"><code class="docutils literal notranslate"><span class="pre">grouper()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.hide_cursor"><code class="docutils literal notranslate"><span class="pre">hide_cursor()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.main_loop"><code class="docutils literal notranslate"><span class="pre">main_loop()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.matrix"><code class="docutils literal notranslate"><span class="pre">matrix()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.move_cursor"><code class="docutils literal notranslate"><span class="pre">move_cursor()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.mvc_launcher"><code class="docutils literal notranslate"><span class="pre">mvc_launcher()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.mvc_setup"><code class="docutils literal notranslate"><span class="pre">mvc_setup()</span></code></a></li>
@@ -1517,7 +1563,6 @@
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.show_blinking_cursor"><code class="docutils literal notranslate"><span class="pre">show_blinking_cursor()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.show_cols"><code class="docutils literal notranslate"><span class="pre">show_cols()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.show_cursor"><code class="docutils literal notranslate"><span class="pre">show_cursor()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.show_matrix"><code class="docutils literal notranslate"><span class="pre">show_matrix()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.strip_ansi"><code class="docutils literal notranslate"><span class="pre">strip_ansi()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.strip_string"><code class="docutils literal notranslate"><span class="pre">strip_string()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="prototools.utils.html#prototools.utils.tail"><code class="docutils literal notranslate"><span class="pre">tail()</span></code></a></li>
@@ -1702,6 +1747,112 @@
 </ul>
 </div>
 </section>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h2>
+</section>
+<section id="module-prototools.types">
+<span id="prototools-types-module"></span><h2>prototools.types module<a class="headerlink" href="#module-prototools.types" title="Link to this heading">¶</a></h2>
+<p>Shared type definitions for Prototools.</p>
+<p>This module centralizes reusable type aliases used across the package.</p>
+<p>Type aliases are intentionally kept independent of application modules
+to prevent circular imports and keep the dependency graph lightweight.</p>
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.types.AnyDecorator">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.types.</span></span><span class="sig-name descname"><span class="pre">AnyDecorator</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.types.AnyDecorator" title="Link to this definition">¶</a></dt>
+<dd><p>Decorator that accepts and returns an arbitrary callable.</p>
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.types.ColorSpec">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.types.</span></span><span class="sig-name descname"><span class="pre">ColorSpec</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.types.ColorSpec" title="Link to this definition">¶</a></dt>
+<dd><p>Color specification accepted by formatting functions.</p>
+<p>Can be a color name, ANSI code, or a callable that applies formatting.</p>
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.types.Colorizer">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.types.</span></span><span class="sig-name descname"><span class="pre">Colorizer</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#prototools.types.Colorizer" title="Link to this definition">¶</a></dt>
+<dd><p>Optional function that transforms plain text into formatted text.</p>
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.types.ControllerFactory">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.types.</span></span><span class="sig-name descname"><span class="pre">ControllerFactory</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.types.ControllerFactory" title="Link to this definition">¶</a></dt>
+<dd><p>Factory callable responsible for creating a controller.</p>
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.types.DatabaseMode">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.types.</span></span><span class="sig-name descname"><span class="pre">DatabaseMode</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'dict'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'list'</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.types.DatabaseMode" title="Link to this definition">¶</a></dt>
+<dd><p>Supported database result representation modes.</p>
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.types.Decorator">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.types.</span></span><span class="sig-name descname"><span class="pre">Decorator</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">P</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">R</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">P</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">R</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.types.Decorator" title="Link to this definition">¶</a></dt>
+<dd><p>Type of a decorator that preserves the signature and return type.</p>
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.types.FuncType">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.types.</span></span><span class="sig-name descname"><span class="pre">FuncType</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.types.FuncType" title="Link to this definition">¶</a></dt>
+<dd><p>Generic callable with arbitrary arguments and return value.</p>
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.types.InsetsSpec">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.types.</span></span><span class="sig-name descname"><span class="pre">InsetsSpec</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.types.InsetsSpec" title="Link to this definition">¶</a></dt>
+<dd><p>Spacing specification.</p>
+<p>Supports:
+- A single integer for all sides.
+- Two integers for vertical and horizontal spacing.
+- Four integers for top, right, bottom, and left spacing.</p>
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.types.JSON">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.types.</span></span><span class="sig-name descname"><span class="pre">JSON</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#prototools.types.JSON" title="prototools.types.JSON"><span class="pre">JSON</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#prototools.types.JSON" title="prototools.types.JSON"><span class="pre">JSON</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#prototools.types.JSON" title="Link to this definition">¶</a></dt>
+<dd><p>Recursive JSON-compatible value.</p>
+<p>Represents any valid JSON value, including nested objects and arrays.</p>
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.types.Matrix">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.types.</span></span><span class="sig-name descname"><span class="pre">Matrix</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">T</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.types.Matrix" title="Link to this definition">¶</a></dt>
+<dd><p>Two-dimensional grid containing elements of the same type.</p>
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.types.MvcPair">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.types.</span></span><span class="sig-name descname"><span class="pre">MvcPair</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#prototools.types.ControllerFactory" title="prototools.types.ControllerFactory"><span class="pre">ControllerFactory</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#prototools.types.ViewType" title="prototools.types.ViewType"><span class="pre">ViewType</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.types.MvcPair" title="Link to this definition">¶</a></dt>
+<dd><p>Pair containing a controller factory and its associated view.</p>
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.types.RootType">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.types.</span></span><span class="sig-name descname"><span class="pre">RootType</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#prototools.types.JSON" title="prototools.types.JSON"><span class="pre">JSON</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#prototools.types.JSON" title="prototools.types.JSON"><span class="pre">JSON</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.types.RootType" title="Link to this definition">¶</a></dt>
+<dd><p>Top-level JSON object or array.</p>
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.types.Row">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.types.</span></span><span class="sig-name descname"><span class="pre">Row</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#prototools.types.Row" title="Link to this definition">¶</a></dt>
+<dd><p>Database row represented as a dictionary of column names and values.</p>
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.types.SQLiteValue">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.types.</span></span><span class="sig-name descname"><span class="pre">SQLiteValue</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span></span><a class="headerlink" href="#prototools.types.SQLiteValue" title="Link to this definition">¶</a></dt>
+<dd><p>Python values supported by SQLite parameters and results.</p>
+</dd></dl>
+
+<dl class="py type">
+<dt class="sig sig-object py" id="prototools.types.ViewType">
+<span class="property"><span class="k"><span class="pre">type</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">prototools.types.</span></span><span class="sig-name descname"><span class="pre">ViewType</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#prototools.types.ViewType" title="Link to this definition">¶</a></dt>
+<dd><p>View object managed by an MVC controller.</p>
+</dd></dl>
+
+</section>
 <section id="module-prototools">
 <span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-prototools" title="Link to this heading">¶</a></h2>
 </section>
@@ -1747,12 +1898,10 @@
                 </svg>
             </a>
               <a class="muted-link " href="https://pypi.org/project/prototools/" aria-label="PyPI">
-        <svg xmlns="http://www.w3.org/2000/svg"
-             viewBox="0 0 24 24"
-             fill="currentColor">
-            <path d="M23.922 13.58v3.912L20.55 18.72l-.078.055.052.037 3.45-1.256.026-.036v-3.997l-.053-.036-.025.092z M23.621 5.618l-3.04 1.107v3.912l3.339-1.215V5.509zM23.92 13.457V9.544l-3.336 1.215v3.913zM20.47 14.71V10.8L17.17 12v3.913zM17.034 19.996v-3.912l-3.313 1.206v3.912zM17.17 16.057v3.868l3.314-1.206V14.85l-3.314 1.206zm2.093 1.882c-.367.134-.663-.074-.663-.463s.296-.814.663-.947c.365-.133.662.075.662.464s-.297.814-.662.946z M13.225 9.315l.365-.132-3.285-1.197-3.323 1.21.102.037 3.184 1.16zM20.507 10.664V6.751L17.17 7.965v3.913zM17.058 11.918V8.005l-3.302 1.202v3.912zM13.643 9.246l-3.336 1.215v3.913l3.336-1.215zM6.907 13.165l3.322 1.209v-3.913L6.907 9.252z M10.34 7.873l3.281 1.193V5.198l-3.28-1.193zM20.507 2.715L17.19 3.922v3.913l3.317-1.207zM16.95 3.903L13.724 2.73l-3.269 1.19 3.225 1.174zM15.365 4.606l-1.624.592v3.868l3.317-1.207V3.991l-1.693.615zm-.391 2.778c-.367.134-.662-.074-.662-.464s.295-.813.662-.946c.366-.133.663.075.663.464s-.297.813-.663.946z M10.229 18.41v-3.914l-3.322-1.209V17.2zM13.678 17.182v-3.913l-3.371 1.227v3.913zM13.756 17.154l3.3-1.2V12.04l-3.3 1.2zM13.678 21.217l-3.371 1.227v-3.912h-.078v3.912l-3.322-1.209v-3.913l-.053-.058-.025-.06-3.336-1.21v-3.948l.034.013 3.287 1.196.015-.078-3.261-1.187 3.26-1.187v-.109L3.876 9.62l-.307-.112 3.26-1.188v.877l.079-.055V6.769l3.257 1.185.058-.061L7.084 6.75l-.102-.037 3.24-1.179v-.083L6.854 6.677v.018l-.025.018v1.523L3.44 9.47v.02l-.025.017v4.007l-3.39 1.233v.019L0 14.784v3.995l.025.037 3.4 1.237.008-.006.007.01 3.4 1.238.008-.006.006.01 3.4 1.237.014-.009.012.01 3.45-1.256.026-.037-.078-.027zM3.493 9.563l3.257 1.185-3.257 1.187V9.562zM3.4 19.96l-3.322-1.208v-3.913l3.322 1.209v3.912zm.015-3.99L.335 14.85l-.182-.066 3.262-1.187v2.374zm3.399 5.231l-3.321-1.209v-3.912l3.321 1.209v3.912zM23.791 5.434l-3.21-1.17v2.338zM20.387 2.643l-3.24-1.18-3.27 1.19 3.247 1.182z"/>
-        </svg>
-    </a>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.922 13.58v3.912L20.55 18.72l-.078.055.052.037 3.45-1.256.026-.036v-3.997l-.053-.036-.025.092z M23.621 5.618l-3.04 1.107v3.912l3.339-1.215V5.509zM23.92 13.457V9.544l-3.336 1.215v3.913zM20.47 14.71V10.8L17.17 12v3.913zM17.034 19.996v-3.912l-3.313 1.206v3.912zM17.17 16.057v3.868l3.314-1.206V14.85l-3.314 1.206zm2.093 1.882c-.367.134-.663-.074-.663-.463s.296-.814.663-.947c.365-.133.662.075.662.464s-.297.814-.662.946z M13.225 9.315l.365-.132-3.285-1.197-3.323 1.21.102.037 3.184 1.16zM20.507 10.664V6.751L17.17 7.965v3.913zM17.058 11.918V8.005l-3.302 1.202v3.912zM13.643 9.246l-3.336 1.215v3.913l3.336-1.215zM6.907 13.165l3.322 1.209v-3.913L6.907 9.252z M10.34 7.873l3.281 1.193V5.198l-3.28-1.193zM20.507 2.715L17.19 3.922v3.913l3.317-1.207zM16.95 3.903L13.724 2.73l-3.269 1.19 3.225 1.174zM15.365 4.606l-1.624.592v3.868l3.317-1.207V3.991l-1.693.615zm-.391 2.778c-.367.134-.662-.074-.662-.464s.295-.813.662-.946c.366-.133.663.075.663.464s-.297.813-.663.946z M10.229 18.41v-3.914l-3.322-1.209V17.2zM13.678 17.182v-3.913l-3.371 1.227v3.913zM13.756 17.154l3.3-1.2V12.04l-3.3 1.2zM13.678 21.217l-3.371 1.227v-3.912h-.078v3.912l-3.322-1.209v-3.913l-.053-.058-.025-.06-3.336-1.21v-3.948l.034.013 3.287 1.196.015-.078-3.261-1.187 3.26-1.187v-.109L3.876 9.62l-.307-.112 3.26-1.188v.877l.079-.055V6.769l3.257 1.185.058-.061L7.084 6.75l-.102-.037 3.24-1.179v-.083L6.854 6.677v.018l-.025.018v1.523L3.44 9.47v.02l-.025.017v4.007l-3.39 1.233v.019L0 14.784v3.995l.025.037 3.4 1.237.008-.006.007.01 3.4 1.238.008-.006.006.01 3.4 1.237.014-.009.012.01 3.45-1.256.026-.037-.078-.027zM3.493 9.563l3.257 1.185-3.257 1.187V9.562zM3.4 19.96l-3.322-1.208v-3.913l3.322 1.209v3.912zm.015-3.99L.335 14.85l-.182-.066 3.262-1.187v2.374zm3.399 5.231l-3.321-1.209v-3.912l3.321 1.209v3.912zM23.791 5.434l-3.21-1.17v2.338zM20.387 2.643l-3.24-1.18-3.27 1.19 3.247 1.182z"/>
+                </svg>
+            </a>
               
             </div>
           </div>
@@ -1774,6 +1923,25 @@
             <ul>
 <li><a class="reference internal" href="#">prototools package</a><ul>
 <li><a class="reference internal" href="#subpackages">Subpackages</a></li>
+<li><a class="reference internal" href="#submodules">Submodules</a></li>
+<li><a class="reference internal" href="#module-prototools.types">prototools.types module</a><ul>
+<li><a class="reference internal" href="#prototools.types.AnyDecorator"><code class="docutils literal notranslate"><span class="pre">AnyDecorator</span></code></a></li>
+<li><a class="reference internal" href="#prototools.types.ColorSpec"><code class="docutils literal notranslate"><span class="pre">ColorSpec</span></code></a></li>
+<li><a class="reference internal" href="#prototools.types.Colorizer"><code class="docutils literal notranslate"><span class="pre">Colorizer</span></code></a></li>
+<li><a class="reference internal" href="#prototools.types.ControllerFactory"><code class="docutils literal notranslate"><span class="pre">ControllerFactory</span></code></a></li>
+<li><a class="reference internal" href="#prototools.types.DatabaseMode"><code class="docutils literal notranslate"><span class="pre">DatabaseMode</span></code></a></li>
+<li><a class="reference internal" href="#prototools.types.Decorator"><code class="docutils literal notranslate"><span class="pre">Decorator</span></code></a></li>
+<li><a class="reference internal" href="#prototools.types.FuncType"><code class="docutils literal notranslate"><span class="pre">FuncType</span></code></a></li>
+<li><a class="reference internal" href="#prototools.types.InsetsSpec"><code class="docutils literal notranslate"><span class="pre">InsetsSpec</span></code></a></li>
+<li><a class="reference internal" href="#prototools.types.JSON"><code class="docutils literal notranslate"><span class="pre">JSON</span></code></a></li>
+<li><a class="reference internal" href="#prototools.types.Matrix"><code class="docutils literal notranslate"><span class="pre">Matrix</span></code></a></li>
+<li><a class="reference internal" href="#prototools.types.MvcPair"><code class="docutils literal notranslate"><span class="pre">MvcPair</span></code></a></li>
+<li><a class="reference internal" href="#prototools.types.RootType"><code class="docutils literal notranslate"><span class="pre">RootType</span></code></a></li>
+<li><a class="reference internal" href="#prototools.types.Row"><code class="docutils literal notranslate"><span class="pre">Row</span></code></a></li>
+<li><a class="reference internal" href="#prototools.types.SQLiteValue"><code class="docutils literal notranslate"><span class="pre">SQLiteValue</span></code></a></li>
+<li><a class="reference internal" href="#prototools.types.ViewType"><code class="docutils literal notranslate"><span class="pre">ViewType</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#module-prototools">Module contents</a></li>
 </ul>
 </li>
